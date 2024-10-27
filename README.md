@@ -48,3 +48,29 @@ Different evaluation criteria will be taken into considerations for evaluating y
 
 **Respect of the instructions/deadlines/involvment of the group members**
 : The respect of the given instructions and submitting the different artifacts when required will be taken into consideration in the final grade.
+
+# Submission process
+
+The project development follows an incremental top-down approach, from system specification to analysis, design, implementation, and test. Different deadlines are defined below and **must** be handed-in at the given deadline. Please note that artifacts submitted at a specific deadline might be partial (e.g., only half of the system specification is covered by the implementation when handed-in), yet, they must be functional (e.g., the code of the server can be executed without errors). The artifacts submitted at a specific deadline are not _frozen_ and can be further updated. The main reason behind the incremental approach is that some lectures and lab sessions will require specific parts of the project to be done.
+
+**You are responsible of honoring the different deadlines. We will not send reminders systematically. Failing to honor a deadline will affect the grade negatively.**
+
+The first submission consists in creating the groups. Each group consists of three students. The groups must be defined before October, 18 at 5pm using the following [Google form](https://forms.gle/xvyBZwbsXdyM4acN6). Once the groups are defined, a Gitlab project will be created for each group. All the other assignments must be exclusively handed-in on Gitlab (no e-mails).
+
+# Important Dates
+
+The table below details the different assignments, the platform to hand-in, and the deadlines. Please note that each deadline is set at 5pm (no 11.59pm submission).
+
+| Name of the artifact              | Format                    | Hand-in platform                                   | Deadline       |
+|-----------------------------------|---------------------------|----------------------------------------------------|----------------|
+| Group creation                    | -                         | [Google form](https://forms.gle/xvyBZwbsXdyM4acN6) | Oct 18 at 5pm  |
+| System specification and analysis | Markdown                  | Gitlab                                             | Nov. 8 at 5pm  |
+| OpenAPI specification             | YAML specification        | Gitlab                                             | Nov. 15 at 5pm |
+| Server implementation (partial)   | code                      | Gitlab + Gitlab registry                           | Nov. 22 at 5pm |
+| Test suites                       | code                      | Gitlab                                             | Nov. 29 at 5pm |
+| Pipeline                          | YAML specification        | Gitlab                                             | Dec. 6 at 5pm  |
+| SonarQube report                  | PDF files                 | Gitlab                                             | Dec. 6 at 5pm  |
+| Docker image                      | Docker configuration file | Gitlab                                             | Dec. 13 at 5pm |
+| Final implementation              | code                      | Gitlab                                             | Dec. 20 at 5pm |
+| User/Developer guides             | Markdown                  | Gitlab                                             | Dec. 20 at 5pm |
+| Implementation lowcode variant    | TBD                       | TBD                                                | (TBD)          |

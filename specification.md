@@ -1,10 +1,10 @@
 # Specification
-##Streaming platform for Educational Purpose :
+## Streaming platform for Educational Purpose :
 We want to design the api for an educational purpose streaming platform, the user can register and sign in and watch videos on it. 
 
 The main features are listed below.
-###Features:
-####User:
+### Features:
+#### User:
 1.The user should be able to register, sign in and check the user profile.
 2.The user can search for the video and download.
 3.The user can write comments and like the video.
@@ -14,7 +14,7 @@ The main features are listed below.
 7.The user can make pinpoint that he/she think important during the time length of the video 
 
 
-####Administrator:
+#### Administrator:
 1. An administrator can put and  delete a video from the database.
 2. An administrator can manage the user information.(Delete, update, query).
 

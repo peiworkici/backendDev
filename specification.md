@@ -14,7 +14,7 @@ We want to design the api for an educational purpose streaming platform, the use
 Users who wants to learn courses through video. 
 
 ## Functional requirement
-#### User:
+### User:
 - User setting:
   + Register: The user should be able to register, sign in using email.
   + Profile manage: The user should be able to create and edit their profile like name,family name.
@@ -32,7 +32,7 @@ Users who wants to learn courses through video.
   + The user can take screenshot inside the website and the screenshot is organized by the order of time. (**if time permits**)
   + The user can make pinpoint that he/she think important during the time length of the video (**if time permits**)
 
-#### Administrator:
+### Administrator:
 - User management:
   + The admin should be able to create and delete users.
   + The admin should be able to update the user profiles.
@@ -43,13 +43,28 @@ Users who wants to learn courses through video.
 - Video management:
   + The admin can put, update or delete a video to the system.
 
-### UML
-![Class diagram]
 
 ## Non-functional requirement
-1.The user account safety is not concerned in this project.
-2.The reaction time is not promised.
-3.The system scalibity under heavy user traffic is not considered.
+1. The user account safety is not concerned in this project.
+2. The reaction time is not promised.
+3. The system scalibity under heavy user traffic is not considered.
+
+## UML
+![Class diagram](NGS-database.jpeg)
+Our API contains the following information: Person, User, Admin,  Video, Comment, History, Tag.
+Person: A person has a Pid, Accountname, Password, RoleId and . A person can either be a user or an administrator. The id should be unique.
+
+User: A user can register and then search videos and leave comments. The user has a name, family name, gender.
+
+Admin:The administrator can manage the system. An administrator can add or delete or update videos. And can also manage the users by adding or deleting or updating user information. The administrator can delete comments.
+
+Video: The system has many videos. Each video has an id(unique), name, description, number of likes and dislike, URL and number of viewed times.
+
+Comment:The user can leave comments, each comment has an id, content, and corresponding Videoid and userid.
+
+History: Here store the watch history. Hid, Vid, Uid and time of generated.
+
+Tag: Each video has zero to more Tags which can be used to search and classify for the video.
 
 ## Constraint
 - Time constraint: Limited delivery time. Even though is a team work by 3. There are other projects from the semester, so the fully delivery is not promised.

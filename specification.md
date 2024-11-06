@@ -1,17 +1,22 @@
 # Specification
 ## Project overview
 **Streaming platform for Educational Purpose**
-We want to design the api for an educational purpose streaming platform, the user can register and sign in and watch videos on it. 
+We want to design a REST/RESTful API for an educational purpose streaming platform. The user can register and sign in, access available videos, save them and comment.
+We chose this project firstly because we are interested about improving education. Additionally, we want to implement a system for adding small pinpoints(remiders, notes, etc.) to a specific moment in a vidéo, as we noticed that this feature is often missing. However, due to the time constraints, we may not be able to complete it during this project phase. We hope to continue working on it afterward.
 
 ## Objective
-- Learn the processes of an API development flow.
+- Learn the processes of an API development flow, in particular for REST/RESTful APIs.
 - Use git for the development.
 - Deliver the system API with quality.
 - Learn how to CI|CD.
 - Learn how to cooperate in a team doing development.
 
 ## Target audience
-Users who wants to learn courses through video. 
+Users who wants to learn courses through video, as well as other developers who wants to use the API.
+
+## Scope
+Our API is designed for basic management features such as retrieving videos, saving videos, commenting, adding pinpoints, or allowing administrators to upload new videos to the platform. Features such as real-time streaming or content recommendation are not include.
+
 
 ## Functional requirement
 ### User:
@@ -20,17 +25,17 @@ Users who wants to learn courses through video.
   + Profile manage: The user should be able to create and edit their profile like name,family name.
 
 - Video query:
-  + The user should be able to search for videos by type video names, and the user can check the video name and description and comments.
-  + The user should be able to watch the video.
+  + The user should be able to search for videos by name, keywords (tags), or popularity. The user can then check the video name and description and comments.
+  + The user should be able to can download videos.
 
 - Leave comment:
   + The user can write comments to video and like or dislike the video.
 
 - Personalize:
-  + The user can see the history.
+  + The user can view video watch (or seach) history.
   + The user  can save the video into the folder.(**not sure if to keep this one**)
-  + The user can take screenshot inside the website and the screenshot is organized by the order of time. (**if time permits**)
-  + The user can make pinpoint that he/she think important during the time length of the video (**if time permits**)
+  + The user can take screenshot within the platform and the screenshot is organized by the order of time. (**if time permits**)
+  + The user can make pinpoint that he/she think important during the time length of the video. (**if time permits**)
 
 ### Administrator:
 - User management:
@@ -45,12 +50,13 @@ Users who wants to learn courses through video.
 
 
 ## Non-functional requirement
-1. The user account safety is not concerned in this project.
-2. The reaction time is not promised.
-3. The system scalibity under heavy user traffic is not considered.
+1. Usability: The endpoints of the API should follow RESTful convention for ease of use.
+2. The user account safety is not concerned in this project.
+3. The reaction time is not promised.
+4. The system scalibity under heavy user traffic is not considered.
 
 ## UML
-![Class diagram](NGS-database.jpeg)
+![Class diagram](NGS-class-digram.jpeg)
 Our API contains the following information: Person, User, Admin,  Video, Comment, History, Tag.
 Person: A person has a Pid, Accountname, Password, RoleId and . A person can either be a user or an administrator. The id should be unique.
 
@@ -64,7 +70,7 @@ Comment:The user can leave comments, each comment has an id, content, and corres
 
 History: Here store the watch history. Hid, Vid, Uid and time of generated.
 
-Tag: Each video has zero to more Tags which can be used to search and classify for the video.
+Tag: Each video has zero to more Tags which can be used to search and classify for the video. For example a tag can be 'Physics', 'Beginners'.
 
 ## Constraint
 - Time constraint: Limited delivery time. Even though is a team work by 3. There are other projects from the semester, so the fully delivery is not promised.

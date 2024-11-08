@@ -44,14 +44,12 @@ Our API is designed for basic management features such as retrieving videos, sav
   + The admin can put, update or delete a video to the system.
   + The admin can delete comments of the video.
 
-## Non-functional requirement
-1. Usability: The endpoints of the API should follow RESTful convention for ease of use.
-2. The user account safety is not concerned in this project.
-3. The reaction time is not promised.
-4. The system scalibity under heavy user traffic is not considered.
+The corresponding Use Case diagram is showed below:
+![Use case diagram](NGS-usecase-diagram.jpeg)
 
-## UML
-![Class diagram](NGS-class-digram.jpeg)
+And the corresponding class diagram and description are:
+
+![Class diagram](NGS-class-diagram.jpeg)
 Our API contains the following information: Person, User, Admin,  Video, Comment, History, Tag.
 Person: A person has a Pid, Accountname, Password, RoleId and . A person can either be a user or an administrator. The id should be unique.
 
@@ -66,6 +64,12 @@ Comment:The user can leave comments, each comment has an id, content, and corres
 History: Here store the watch history. Hid, Vid, Uid and time of generated.
 
 Tag: Each video has zero to more Tags which can be used to search and classify for the video. For example a tag can be 'Physics', 'Beginners'.
+
+## Non-functional requirement
+1. Usability: The endpoints of the API should follow RESTful convention for ease of use.
+2. The user account safety is not concerned in this project.
+3. The reaction time is not promised.
+4. The system scalibity under heavy user traffic is not considered.
 
 ## Constraint
 - Time constraint: Limited delivery time. Even though is a team work by 3. There are other projects from the semester, so the fully delivery is not promised.

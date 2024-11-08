@@ -24,11 +24,9 @@ Our API is designed for basic management features such as retrieving videos, sav
   + Register: The user should be able to register, sign in using email.
   + Profile manage: The user should be able to create and edit their profile like name,family name.
 
-- Video query:
+- Interact with video:
   + The user should be able to search for videos by name, keywords (tags), or popularity. The user can then check the video name and description and comments.
   + The user should be able to can download videos.
-
-- Leave comment:
   + The user can write comments to video and like or dislike the video.
 
 - Personalize:
@@ -42,12 +40,9 @@ Our API is designed for basic management features such as retrieving videos, sav
   + The admin should be able to create and delete users.
   + The admin should be able to update the user profiles.
 
-- Comment management:
-  + The admin can delete comments.
-
 - Video management:
   + The admin can put, update or delete a video to the system.
-
+  + The admin can delete comments of the video.
 
 ## Non-functional requirement
 1. Usability: The endpoints of the API should follow RESTful convention for ease of use.

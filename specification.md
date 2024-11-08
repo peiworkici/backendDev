@@ -33,7 +33,7 @@ Our API is designed for basic management features such as retrieving videos, sav
 
 - Personalize:
   + The user can view video watch (or seach) history.
-  + The user  can save the video into the folder.(**not sure if to keep this one**)
+  + The user  can save the video into the folder.(**if time permits**)
   + The user can take screenshot within the platform and the screenshot is organized by the order of time. (**if time permits**)
   + The user can make pinpoint that he/she think important during the time length of the video. (**if time permits**)
 

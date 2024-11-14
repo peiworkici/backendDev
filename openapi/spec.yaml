@@ -143,7 +143,7 @@ paths:
       summary: Retrieve a user's profile (token required).
       responses:
         '200':
-          description: Request correctly done
+          description: User's information return successfully
           content:
             application/json:
               schema:
@@ -157,13 +157,16 @@ paths:
       summary: Update a user’s profile (token required).
       responses:
         '200':
-          description: Request correctly done
+          description: User's informations successfully updated
+        '400':
+          description: Error originating from the client side
+      requestBody:
+          description: User's informations 
           content:
             application/json:
               schema:
+                $ref : '#/components/schemas/User'
                 
-        '400':
-          description: Error originating from the client side
       parameters:
         - $ref: '#/components/parameters/userId'
     delete:
@@ -171,13 +174,10 @@ paths:
       summary: When a user decide to delete his account (token required).
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: account deleted successfully
         '400':
           description: Error originating from the client side
+                
       parameters:
         - $ref: '#/components/parameters/userId'
   /api/users:
@@ -186,13 +186,15 @@ paths:
       summary: Register a new user.
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: User add successfully
         '400':
           description: Error originating from the client side
+      requestBody:
+        description: User's informations
+        content:
+          application/json:
+            schema:
+              $ref : "#/components/schemas/User"
 
   /api/users/login:
     post:
@@ -200,26 +202,37 @@ paths:
       summary: User login, returns a token used for futher request  upon successful login.
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: User logged successfully
         '400':
           description: Error originating from the client side
+      requestBody:
+        description: User logging information
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format : email
+                  description: user's email
+                password:
+                  type : string
+                  description: user's password
   /api/videos:
     get:
       tags: [Video]
       summary:  Retrieve a list of all videos, with optional query parameters for filtering
       responses:
         '200':
-          description: Request correctly done
+          description: All videos were successfully retrieved
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Video"
         '400':
           description: Error originating from the client side
+                
       parameters:
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/tagName"
@@ -230,11 +243,11 @@ paths:
       summary:   Retrieve detailed information about a specific video, including description and comments.
       responses:
         '200':
-          description: Request correctly done
+          description: The video specified was correctly retrieved
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Video"
         '400':
           description: Error originating from the client side
       parameters:
@@ -245,10 +258,11 @@ paths:
       summary:   Retrieve a list of all tags, which can be used for filtering videos.
       responses:
         '200':
-          description: Request correctly done
+          description: All tags were returned successfully
           content:
             application/json:
               schema:
+                $ref : "#/components/schemas/Tag"
 
         '400':
           description: Error originating from the client side
@@ -258,11 +272,11 @@ paths:
       summary:   get all the tags associated to a specific video.
       responses:
         '200':
-          description: Request correctly done
+          description: The tags of the specific video were retreived
           content:
             application/json:
               schema:
-
+                $ref : "#/components/schemas/Tag"
         '400':
           description: Error originating from the client side
       parameters:
@@ -273,25 +287,27 @@ paths:
       summary:   Add a comment to a specific video (token required). 
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: Comment added successfully
         '400':
           description: Error originating from the client side
+      requestBody:
+        description: A comment
+        content:
+            application/json:
+              schema:
+                $ref : "#/components/schemas/Comment"
       parameters:
         - $ref: "#/components/parameters/videoId"
     get:
       tags: [Comments]
-      summary:   Add a comment to a specific video (token required). 
+      summary:   get all the comments about a specific video(token required). 
       responses:
         '200':
-          description: Request correctly done
+          description: Comments correctly got
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Comment"
         '400':
           description: Error originating from the client side
       parameters:
@@ -299,14 +315,14 @@ paths:
   /api/videos/{tagName}:
      get:
       tags: [Video]
-      summary: Filter videos by specific tags.
+      summary: Filter videos by specific tag.
       responses:
         '200':
-          description: Request correctly done
+          description: Videos filtered by tag returned correctly
           content:
             application/json:
               schema:
-
+                $ref : "#/components/schemas/Video"
         '400':
           description: Error originating from the client side
       parameters:

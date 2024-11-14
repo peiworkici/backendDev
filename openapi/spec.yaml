@@ -1,1 +1,244 @@
+openapi: 3.0.2
+info:
+  version: 1.0.0
+  title: Sociecity API
+  description: Description of the API
+  contact:
+    name: Madou KONE & Xinpei & Carmelle
+    email: madou.kone@grenoble-inp.org
+servers:
+- url: https://localhost:8080/
+components:
+  schemas:
+    user:
+      type: object
+      properties:
+        
+    
+  parameters:
+      userId:
+        name: userId
+        in: query
+        description: The unique Id of a user.
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 42
+      
+      videoId:
+        name: videoId
+        in: query
+        description: The unique Id of a video.
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 42
+      search:
+        name: search
+        in: query
+        description: the keyword when researching
+        required: true
+        schema:
+          type: string
+      tagName:
+        name: tagName
+        in: query
+        description: the tag when researching
+        required: false
+        schema:
+          type: string
+      sort:
+        name: sort
+        in: query
+        description: The sorting order (for instance, sort by the most popular)
+        required: false
+        schema:
+          type: string
 
+
+paths:
+  /api/users/{userId}:
+    get:
+      tags: [User]
+      summary: Retrieve a user’s profile (token required).
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/user'
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: '#/components/parameters/userId'
+
+    put:
+      tags: [User]
+      summary: Update a user’s profile (token required).
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: '#/components/parameters/userId'
+
+    delete:
+      tags: [User]
+      summary: When a user decide to delete his account (token required).
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: '#/components/parameters/userId'
+
+  /api/users:
+    post:
+      tags: [User]
+      summary: Register a new user.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+
+  /api/users/login:
+    post:
+      tags: [User]
+      summary: User login, returns a token used for futher request  upon successful login.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+
+
+  /api/videos:
+    get:
+      tags: [Video]
+      summary:  Retrieve a list of all videos, with optional query parameters for filtering
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/search"
+        - $ref: "#/components/parameters/tagName"
+        - $ref: "#/components/parameters/sort"
+  /api/videos/{videoId}:
+     get:
+      tags: [Video]
+      summary:   Retrieve detailed information about a specific video, including description and comments.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/videoId"
+  /api/tags:
+    get:
+      tags: [Tag]
+      summary:   Retrieve a list of all tags, which can be used for filtering videos.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+
+        '400':
+          description: Error originating from the client side
+
+  /api/videos/{videoId}/tags:
+    get:
+      tags: [Tag]
+      summary:   get all the tags associated to a specific video.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/videoId"
+
+
+  /api/videos/{videoId}/comments:
+    post:
+      tags: [Comments]
+      summary:   Add a comment to a specific video (token required). 
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/videoId"
+    get:
+      tags: [Comments]
+      summary:   Add a comment to a specific video (token required). 
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+                
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/videoId"
+
+  /api/videos/{tagName}:
+     get:
+      tags: [Video]
+      summary: Filter videos by specific tags.
+      responses:
+        '200':
+          description: Request correctly done
+          content:
+            application/json:
+              schema:
+
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/tagName"

@@ -4,9 +4,8 @@ info:
   title: Educational Video streaming API
   description: The API is for user interactions, access available videos, save them and comment.
   contact:
-
-    name: Madou KONE & Xinpei & Carmelle
-    email: madou.kone@grenoble-inp.org
+    name: Madou KONE & HAN Xinpei & carmelle meli-songuon
+    email: madou.kone@grenoble-inp.org; xinpei.han@etu.univ-grenoble-alpes.fr; carmelle.meli-songuon@grenoble-inp.org
 servers:
 - url: https://localhost:8080/
 components:
@@ -327,3 +326,101 @@ paths:
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/tagName"
+  /api/videos/{videoId}/comments/{commentId}/:
+    delete:
+      summary: Delete a specific comment under a video.
+      tags:
+        - comments
+      responses:
+        '200':
+          description: The comment node has been correctly deleted.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: commentId
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+        - $ref: '#/components/parameters/commentId'
+  /api/users/{userId}/history/:
+    get:
+      summary: Get the history of videos the specific user gets
+      tags:
+        - history
+      responses:
+        '200':
+          description: A history is returned.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: userId
+      parameters:
+        - $ref: '#/components/parameters/userId'
+  /api/users/{userId}/likes/videos/:
+    get:
+      summary: Get the liked videos by one specific user.
+      tags:
+        - videos
+      responses:
+        '200':
+          description: Return all the liked videos by one specific user.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: userId
+      parameters:
+        - $ref: '#/components/parameters/userId'
+  /api/users/{userId}/dislikes/videos/:
+    get:
+      summary: Get the disliked videos by one specific user.
+      tags:
+        - videos
+      responses:
+        '200':
+          description: Return all the disliked videos by one specific user.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: userId
+      parameters:
+        - $ref: '#/components/parameters/userId'
+  /api/videos/{videoId}/like/:
+    post:
+      summary: Create a new like node.
+      tags:
+        - videos
+      responses:
+        '200':
+          description: The like node has been correctly updated.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: videoId
+      requestBody:
+        description: update a like number
+        content:
+          application/json:
+            schema:
+              $ref : "#/components/schemas/likes"
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+  /api/videos/{videoId}/views/:
+    post:
+      summary: Create a new views node.
+      tags:
+        - videos
+      responses:
+        '200':
+          description: The view node has been correctly updated.
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: videoId
+      requestBody:
+        description: update a view number
+        content:
+          application/json:
+            schema:
+              $ref : "#/components/schemas/views"
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+

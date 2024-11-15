@@ -1,244 +1,504 @@
 openapi: 3.0.2
 info:
   version: 1.0.0
-  title: Sociecity API
-  description: Description of the API
+  title: Educational Video streaming API
+  description: The API is for user interactions, access available videos, save them and comment.
+              madou.kone@grenoble-inp.org 
+              xinpei.han@etu.univ-grenoble-alpes.fr 
+              carmelle.meli-songuon@grenoble-inp.org
   contact:
-    name: Madou KONE & Xinpei & Carmelle
+    name: Madou KONE & HAN Xinpei & Carmelle Meli Songuon
     email: madou.kone@grenoble-inp.org
 servers:
 - url: https://localhost:8080/
 components:
+  securitySchemes:
+    bearerAuth: 
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   schemas:
-    user:
+    User:
       type: object
       properties:
-        
-    
+        firstName:
+          required: true
+          type: string
+        lastName:
+          required: true
+          type: string
+        email:
+          required: true
+          type: string
+    Video:
+      type: object
+      properties:
+        title:
+          required: true
+          type: string
+        description:
+          required: true
+          type: string
+        url:
+          required: true
+          type: string
+    Tag:
+      type: object
+      properties:
+        name:
+          required: true
+          type: string
+    Comment:
+      type: object
+      properties:
+        content:
+          required: true
+          type: string
+        userId:
+          required: true
+          type: integer
+    likeDislike:
+      type: object
+      properties:
+        videoId:
+          required: true
+          type: integer
+        userId:
+          required: true
+          type: integer
+        isLike:
+          required: true
+          type: boolean
+    history:
+      type: object
+      properties:
+        videoId:
+          required: true
+          type: integer
+        title:
+          required: true
+          type: string
+        date:
+          required: true
+          type: string
   parameters:
-      userId:
-        name: userId
-        in: query
-        description: The unique Id of a user.
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 42
-      
-      videoId:
-        name: videoId
-        in: query
-        description: The unique Id of a video.
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 42
-      search:
-        name: search
-        in: query
-        description: the keyword when researching
-        required: true
-        schema:
-          type: string
-      tagName:
-        name: tagName
-        in: query
-        description: the tag when researching
-        required: false
-        schema:
-          type: string
-      sort:
-        name: sort
-        in: query
-        description: The sorting order (for instance, sort by the most popular)
-        required: false
-        schema:
-          type: string
-
-
+    offsetParam:
+      name: offset
+      in: query
+      description: Number of elements to skip before starting to collect the result.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+        default: 0
+    limitParam:
+      name: limit
+      in: query
+      description: Max number of element to return.
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 50
+        default: 20
+    userId:
+      name: userId
+      in: path
+      required: true
+      description: The unique Id of a user.
+      schema:
+        type: integer
+        format: int32
+        default: 42
+    videoId:
+      name: videoId
+      in: path
+      required: true
+      description: The unique Id of a video.
+      schema:
+        type: integer
+        format: int32
+        default: 42
+    commentId:
+      name: commentId
+      in: path
+      required: true
+      description: The unique Id of a comment.
+      schema:
+        type: integer
+        format: int32
+    search:
+      name: search
+      in: query
+      description: The keyword when researching for videos (for instance search with a specific title, description, etc.)
+      required: false
+      schema:
+        type: string
+    tagName:
+      name: tagName
+      in: query
+      description: The tag when researching for videos (for instance search with a tag "mathematics")
+      required: false
+      schema:
+        type: string
+    sort:
+      name: sort
+      in: query
+      description: The sorting order (for instance, sort by the most popular)
+      required: false
+      schema:
+        type: string
+        enum: [popular, recent]
+    isLike:
+      name: isLike
+      in: query
+      description: The appreciation of the video (like or dislike)
+      required: true
+      schema:
+        type: boolean
+  responses:
+    UnauthorizedError:
+      description: Access token is missing or invalid
+security:
+  - bearerAuth: []
 paths:
-  /api/users/{userId}:
+  /api/users/{userId}/:
     get:
       tags: [User]
-      summary: Retrieve a user’s profile (token required).
+      summary: Retrieve a user's profile .
       responses:
         '200':
-          description: Request correctly done
+          description: User's information return successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/user'
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
       parameters:
         - $ref: '#/components/parameters/userId'
-
     put:
       tags: [User]
-      summary: Update a user’s profile (token required).
+      summary: Update a user's profile.
       responses:
         '200':
-          description: Request correctly done
+          description: User's informations successfully updated
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '400':
+          description: Error originating from the client side
+      requestBody:
+          description: User's informations 
           content:
             application/json:
               schema:
-                
-        '400':
-          description: Error originating from the client side
+                $ref : '#/components/schemas/User'        
       parameters:
         - $ref: '#/components/parameters/userId'
-
     delete:
       tags: [User]
-      summary: When a user decide to delete his account (token required).
+      summary: When a user decide to delete his account.
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: account deleted successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
+                
       parameters:
         - $ref: '#/components/parameters/userId'
-
-  /api/users:
+  /register/:
     post:
       tags: [User]
       summary: Register a new user.
+      security: [] 
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: User add successfully
         '400':
           description: Error originating from the client side
-
-  /api/users/login:
+      requestBody:
+        description: User's informations
+        content:
+          application/json:
+            schema:
+              $ref : "#/components/schemas/User"
+  /login/:
     post:
       tags: [User]
       summary: User login, returns a token used for futher request  upon successful login.
+      security: []
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: User logged successfully
         '400':
           description: Error originating from the client side
-
-
-  /api/videos:
+      requestBody:
+        description: User logging information
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format : email
+                  description: user's email
+                password:
+                  type : string
+                  description: user's password
+  /api/videos/:
     get:
       tags: [Video]
       summary:  Retrieve a list of all videos, with optional query parameters for filtering
       responses:
         '200':
-          description: Request correctly done
+          description: All videos were successfully retrieved
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Video"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
-          description: Error originating from the client side
+          description: Error originating from the client side      
       parameters:
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/tagName"
         - $ref: "#/components/parameters/sort"
-  /api/videos/{videoId}:
+        - $ref: '#/components/parameters/offsetParam'
+        - $ref: '#/components/parameters/limitParam'
+  /api/videos/{videoId}/:
      get:
       tags: [Video]
       summary:   Retrieve detailed information about a specific video, including description and comments.
       responses:
         '200':
-          description: Request correctly done
+          description: The video specified was correctly retrieved
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Video"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/videoId"
-  /api/tags:
+  /api/tags/:
     get:
       tags: [Tag]
       summary:   Retrieve a list of all tags, which can be used for filtering videos.
       responses:
         '200':
-          description: Request correctly done
+          description: All tags were returned successfully
           content:
             application/json:
               schema:
-
+                $ref : "#/components/schemas/Tag"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
-
-  /api/videos/{videoId}/tags:
+      parameters:
+        - $ref: '#/components/parameters/offsetParam'
+        - $ref: '#/components/parameters/limitParam'
+  /api/videos/{videoId}/tags/:
     get:
       tags: [Tag]
       summary:   get all the tags associated to a specific video.
       responses:
         '200':
-          description: Request correctly done
+          description: The tags of the specific video were retreived
           content:
             application/json:
               schema:
-
+                $ref : "#/components/schemas/Tag"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/videoId"
-
-
-  /api/videos/{videoId}/comments:
+  /api/videos/{videoId}/comments/:
     post:
-      tags: [Comments]
+      tags: [Comment]
       summary:   Add a comment to a specific video (token required). 
       responses:
         '200':
-          description: Request correctly done
-          content:
-            application/json:
-              schema:
-                
+          description: Comment added successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
+      requestBody:
+        description: A comment
+        content:
+            application/json:
+              schema:
+                type : string
       parameters:
         - $ref: "#/components/parameters/videoId"
     get:
-      tags: [Comments]
-      summary:   Add a comment to a specific video (token required). 
+      tags: [Comment]
+      summary:   get all the comments about a specific video. 
       responses:
         '200':
-          description: Request correctly done
+          description: Comments correctly got
           content:
             application/json:
               schema:
-                
+                $ref : "#/components/schemas/Comment"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/videoId"
-
-  /api/videos/{tagName}:
+        - $ref: '#/components/parameters/offsetParam'
+        - $ref: '#/components/parameters/limitParam'
+  /api/videos/{tagName}/:
      get:
       tags: [Video]
-      summary: Filter videos by specific tags.
+      summary: Filter videos by specific tag.
       responses:
         '200':
-          description: Request correctly done
+          description: Videos filtered by tag returned correctly
           content:
             application/json:
               schema:
-
+                $ref : "#/components/schemas/Video"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/tagName"
+  /api/videos/{videoId}/comments/{commentId}/:
+    delete:
+      summary: Delete a specific comment under a video.
+      tags:
+        - Comment
+      responses:
+        '200':
+          description: The comment node has been correctly deleted.
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: commentId
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+        - $ref: '#/components/parameters/commentId'
+  /api/users/{userId}/history/:
+    get:
+      summary: Get the history of videos the specific user tried to get
+      tags:
+        - History
+      responses:
+        '200':
+          description: A history is returned.
+          content:
+            application/json:
+              schema:
+                $ref : "#/components/schemas/history"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: userId
+      parameters:
+        - $ref: '#/components/parameters/userId'
+  /api/users/{userId}/likes/Videos/:
+    get:
+      summary: Get the liked or disliked videos Id by one specific user.
+      tags:
+        - Video
+      responses:
+        '200':
+          description: Return all the Id of the liked or disliked videos by one specific user.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: userId
+      parameters:
+        - $ref: '#/components/parameters/userId'
+        - $ref: '#/components/parameters/isLike'  
+  /api/videos/{videoId}/like/:
+    get: 
+      summary: Get the number of likes or dislikes of a specific video.
+      tags:
+        - Video
+      responses:
+        '200':
+          description: Return the number of likes or dislikes of a specific video.
+          content:
+            application/json:
+              schema:
+                type: integer 
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: videoId
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+        - $ref: '#/components/parameters/isLike'
+    post:
+      summary: Create a new like or dislike node.
+      tags:
+        - Video
+      responses:
+        '200':
+          description: The like or dislike node has been correctly added.
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: videoId
+      requestBody:
+        description: add a like or dislike on a video
+        content:
+          application/json:
+            schema:
+              $ref : "#/components/schemas/likeDislike"
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+  /api/videos/{videoId}/views/:
+    get:
+      summary: Get the number of views of a specific video.
+      tags:
+        - Video
+      responses:
+        '200':
+          description: Return the number of views of a specific video.
+          content:
+            application/json:
+              schema:
+                type: integer 
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: videoId
+      parameters:
+        - $ref: '#/components/parameters/videoId'
+

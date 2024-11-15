@@ -3,9 +3,12 @@ info:
   version: 1.0.0
   title: Educational Video streaming API
   description: The API is for user interactions, access available videos, save them and comment.
+              madou.kone@grenoble-inp.org 
+              xinpei.han@etu.univ-grenoble-alpes.fr 
+              carmelle.meli-songuon@grenoble-inp.org
   contact:
     name: Madou KONE & HAN Xinpei & Carmelle Meli Songuon
-    email: madou.kone@grenoble-inp.org; xinpei.han@etu.univ-grenoble-alpes.fr; carmelle.meli-songuon@grenoble-inp.org
+    email: madou.kone@grenoble-inp.org
 servers:
 - url: https://localhost:8080/
 components:
@@ -66,6 +69,18 @@ components:
         isLike:
           required: true
           type: boolean
+    history:
+      type: object
+      properties:
+        videoId:
+          required: true
+          type: integer
+        title:
+          required: true
+          type: string
+        date:
+          required: true
+          type: string
   parameters:
     offsetParam:
       name: offset
@@ -136,6 +151,13 @@ components:
       schema:
         type: string
         enum: [popular, recent]
+    isLike:
+      name: isLike
+      in: query
+      description: The appreciation of the video (like or dislike)
+      required: true
+      schema:
+        type: boolean
   responses:
     UnauthorizedError:
       description: Access token is missing or invalid
@@ -376,12 +398,16 @@ paths:
         - $ref: '#/components/parameters/commentId'
   /api/users/{userId}/history/:
     get:
-      summary: Get the history of videos the specific user gets
+      summary: Get the history of videos the specific user tried to get
       tags:
         - History
       responses:
         '200':
           description: A history is returned.
+          content:
+            application/json:
+              schema:
+                $ref : "#/components/schemas/history"
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':
@@ -392,12 +418,12 @@ paths:
         - $ref: '#/components/parameters/userId'
   /api/users/{userId}/likes/Videos/:
     get:
-      summary: Get the liked videos Id by one specific user.
+      summary: Get the liked or disliked videos Id by one specific user.
       tags:
         - Video
       responses:
         '200':
-          description: Return all the Id of theliked videos by one specific user.
+          description: Return all the Id of the liked or disliked videos by one specific user.
           content:
             application/json:
               schema:
@@ -412,30 +438,15 @@ paths:
             of the following properties: userId
       parameters:
         - $ref: '#/components/parameters/userId'
-  /api/users/{userId}/dislikes/videos/:
-    get:
-      summary: Get the disliked videos by one specific user.
-      tags:
-        - Video
-      responses:
-        '200':
-          description: Return all the disliked videos by one specific user.
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
-        '404':
-          description: >-
-            A 404 error is returned whenever the client incorrectly enters one
-            of the following properties: userId
-      parameters:
-        - $ref: '#/components/parameters/userId'
+        - $ref: '#/components/parameters/isLike'  
   /api/videos/{videoId}/like/:
     get: 
-      summary: Get the number of likes  of a specific video.
+      summary: Get the number of likes or dislikes of a specific video.
       tags:
         - Video
       responses:
         '200':
-          description: Return the number of likes of a specific video.
+          description: Return the number of likes or dislikes of a specific video.
           content:
             application/json:
               schema:
@@ -448,13 +459,14 @@ paths:
             of the following properties: videoId
       parameters:
         - $ref: '#/components/parameters/videoId'
+        - $ref: '#/components/parameters/isLike'
     post:
       summary: Create a new like or dislike node.
       tags:
         - Video
       responses:
         '200':
-          description: The like or say (appreciation may be) node has been correctly added.
+          description: The like or dislike node has been correctly added.
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':

@@ -27,9 +27,6 @@ components:
         email:
           required: true
           type: string
-        password:
-          required: true
-          type: string
     Video:
       type: object
       properties:
@@ -55,9 +52,6 @@ components:
           required: true
           type: string
         userId:
-          required: true
-          type: integer
-        videoId:
           required: true
           type: integer
     likeDislike:
@@ -151,14 +145,14 @@ paths:
   /api/users/{userId}/:
     get:
       tags: [User]
-      summary: Retrieve a user's profile (token required).
+      summary: Retrieve a user's profile .
       responses:
         '200':
           description: User's information return successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/user'
+                $ref: '#/components/schemas/User'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -167,7 +161,7 @@ paths:
         - $ref: '#/components/parameters/userId'
     put:
       tags: [User]
-      summary: Update a user's profile (token required).
+      summary: Update a user's profile.
       responses:
         '200':
           description: User's informations successfully updated
@@ -185,7 +179,7 @@ paths:
         - $ref: '#/components/parameters/userId'
     delete:
       tags: [User]
-      summary: When a user decide to delete his account (token required).
+      summary: When a user decide to delete his account.
       responses:
         '200':
           description: account deleted successfully
@@ -196,7 +190,7 @@ paths:
                 
       parameters:
         - $ref: '#/components/parameters/userId'
-  /api/users/:
+  /register/:
     post:
       tags: [User]
       summary: Register a new user.
@@ -212,7 +206,7 @@ paths:
           application/json:
             schema:
               $ref : "#/components/schemas/User"
-  /api/users/login/:
+  /login/:
     post:
       tags: [User]
       summary: User login, returns a token used for futher request  upon successful login.
@@ -325,7 +319,7 @@ paths:
         content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Comment"
+                type : string
       parameters:
         - $ref: "#/components/parameters/videoId"
     get:
@@ -398,12 +392,18 @@ paths:
         - $ref: '#/components/parameters/userId'
   /api/users/{userId}/likes/Videos/:
     get:
-      summary: Get the liked videos by one specific user.
+      summary: Get the liked videos Id by one specific user.
       tags:
         - Video
       responses:
         '200':
-          description: Return all the liked videos by one specific user.
+          description: Return all the Id of theliked videos by one specific user.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':

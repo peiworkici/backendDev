@@ -19,7 +19,7 @@ const signup = (req, res, next) => {
 };
 
 const login = (req, res, next) => {
-   
+   res.send("Coucou")
 };
 
 export default {signup, login};

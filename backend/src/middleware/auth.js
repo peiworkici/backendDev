@@ -1,14 +1,31 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
-module.exports = (req, res, next) => {
-    try {
-        const token = req.headers.authorization.split(' ')[1];
-        const decodedToken = jwt.verify(token, 'RANDOM_TOKEN_SECRET');
-        const userId = decodedToken.userId;
-        req.auth = {
-            userId: userId
-        };
-    } catch(error) {
-        res.status(401).json({ error });
+const verifyToken = (req, res, next) => {
+    
+    console.log(req.headers.authorization);
+    if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+        return res.status(401).json({ error: 'You have to specify a token. You can get that by login' });
     }
-};
+
+    const token = req.headers.authorization.split(' ')[1];
+    try {
+        const decodedToken = jwt.verify(token, 'RANDOM_TOKEN_SECRET');
+    }
+    catch (error) {
+        return res.status(401).json({ error: error.message });
+    }
+    
+    console.log("decoded token ",decodedToken);
+
+    const userId = decodedToken.userId;
+    if (userId < 0) {
+        return res.status(400).json({ error: 'Invalid user ID' });
+    } 
+    req.auth = {
+        userId: userId
+    };
+    
+    next();
+    }
+
+export default {verifyToken};

@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from "mongoose";
 import router from './routes/router.js';
+import auth from './middleware/auth.js';
 const app = express()
 
 const url = "mongodb+srv://kmadou019:BaxGOCZxq6hMXC5y@cluster0.pvcznuk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
@@ -18,7 +19,9 @@ app.use((req,res,next)=>{
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
     next()
 })
+app.use('/api/', auth.verifyToken)
 
+//app.use('/api', auth.verifyToken)
 app.use("/", router)
 
 export default app;

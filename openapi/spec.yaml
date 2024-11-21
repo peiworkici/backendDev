@@ -30,6 +30,9 @@ components:
         email:
           required: true
           type: string
+        password:
+          required: true
+          type: string
     Video:
       type: object
       properties:
@@ -164,7 +167,7 @@ components:
 security:
   - bearerAuth: []
 paths:
-  /api/users/{userId}/:
+  /api/users/:
     get:
       tags: [User]
       summary: Retrieve a user's profile .
@@ -174,13 +177,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/User'
+                type: object
+                properties:
+                  email:
+                    type: string
+                    format : email
+                    description: user's email
+                  firstname:
+                    type : string
+                    description: user's firstname
+                  lastname:
+                    type : string
+                    description: user's lastname
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
     put:
       tags: [User]
       summary: Update a user's profile.
@@ -255,14 +268,21 @@ paths:
   /api/videos/:
     get:
       tags: [Video]
-      summary:  Retrieve a list of all videos, with optional query parameters for filtering
+      summary:  Retrieve a list of all videos id, with optional query parameters for filtering
       responses:
         '200':
-          description: All videos were successfully retrieved
+          description: All videos id were successfully retrieved
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Video"
+                type: object
+                properties:
+                  videoId:
+                    type: string
+                    description: video id
+                  videoTitle:
+                    type: string
+                    description: video title
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':

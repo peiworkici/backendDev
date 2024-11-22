@@ -7,9 +7,9 @@ const videoSchema = mongoose.Schema({
     like        : { type: Number },
     dislike     : { type: Number },
     viewed      : { type: Number },
-    url         : { type: String, required: true },
+    url         : { type: String, required: true, unique: true },
 });
 
 videoSchema.plugin(uniqueValidator);
 
-export default mongoose.model('User', videoSchema);
+export default mongoose.model('Video', videoSchema);

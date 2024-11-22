@@ -207,8 +207,7 @@ paths:
             application/json:
               schema:
                 $ref : '#/components/schemas/User'        
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
     delete:
       tags: [User]
       summary: When a user decide to delete his account.
@@ -220,8 +219,7 @@ paths:
         '400':
           description: Error originating from the client side
                 
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
   /register/:
     post:
       tags: [User]
@@ -516,4 +514,3 @@ paths:
             of the following properties: videoId
       parameters:
         - $ref: '#/components/parameters/videoId'
-

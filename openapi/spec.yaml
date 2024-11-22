@@ -10,7 +10,7 @@ info:
     name: Madou KONE & HAN Xinpei & Carmelle Meli Songuon
     email: madou.kone@grenoble-inp.org
 servers:
-- url: https://localhost:8080/
+- url: http://127.0.0.1:3000/
 components:
   securitySchemes:
     bearerAuth: 
@@ -30,10 +30,13 @@ components:
         email:
           required: true
           type: string
+        password:
+          required: true
+          type: string
     Video:
       type: object
       properties:
-        title:
+        name:
           required: true
           type: string
         description:
@@ -56,16 +59,16 @@ components:
           type: string
         userId:
           required: true
-          type: integer
+          type: string
     likeDislike:
       type: object
       properties:
         videoId:
           required: true
-          type: integer
+          type: string
         userId:
           required: true
-          type: integer
+          type: string
         isLike:
           required: true
           type: boolean
@@ -74,11 +77,11 @@ components:
       properties:
         videoId:
           required: true
-          type: integer
-        title:
+          type: string
+        videoName:
           required: true
           type: string
-        date:
+        watchedAt:
           required: true
           type: string
   parameters:
@@ -109,8 +112,7 @@ components:
       required: true
       description: The unique Id of a user.
       schema:
-        type: integer
-        format: int32
+        type: string
         default: 42
     videoId:
       name: videoId
@@ -118,8 +120,7 @@ components:
       required: true
       description: The unique Id of a video.
       schema:
-        type: integer
-        format: int32
+        type: string
         default: 42
     commentId:
       name: commentId
@@ -127,8 +128,7 @@ components:
       required: true
       description: The unique Id of a comment.
       schema:
-        type: integer
-        format: int32
+        type: string
     search:
       name: search
       in: query
@@ -164,7 +164,7 @@ components:
 security:
   - bearerAuth: []
 paths:
-  /api/users/{userId}/:
+  /api/users/:
     get:
       tags: [User]
       summary: Retrieve a user's profile .
@@ -174,13 +174,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/User'
+                type: object
+                properties:
+                  email:
+                    type: string
+                    format : email
+                    description: user's email
+                  firstname:
+                    type : string
+                    description: user's firstname
+                  lastname:
+                    type : string
+                    description: user's lastname
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
     put:
       tags: [User]
       summary: Update a user's profile.
@@ -197,8 +207,7 @@ paths:
             application/json:
               schema:
                 $ref : '#/components/schemas/User'        
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
     delete:
       tags: [User]
       summary: When a user decide to delete his account.
@@ -210,8 +219,7 @@ paths:
         '400':
           description: Error originating from the client side
                 
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
   /register/:
     post:
       tags: [User]
@@ -255,14 +263,21 @@ paths:
   /api/videos/:
     get:
       tags: [Video]
-      summary:  Retrieve a list of all videos, with optional query parameters for filtering
+      summary:  Retrieve a list of all videos id, with optional query parameters for filtering
       responses:
         '200':
-          description: All videos were successfully retrieved
+          description: All videos id were successfully retrieved
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Video"
+                type: object
+                properties:
+                  videoId:
+                    type: string
+                    description: video id
+                  videoTitle:
+                    type: string
+                    description: video title
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -379,9 +394,9 @@ paths:
           description: Error originating from the client side
       parameters:
         - $ref: "#/components/parameters/tagName"
-  /api/videos/{videoId}/comments/{commentId}/:
+  /api/comments/{commentId}/:
     delete:
-      summary: Delete a specific comment under a video.
+      summary: Delete a specific comment.
       tags:
         - Comment
       responses:
@@ -394,11 +409,10 @@ paths:
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: commentId
       parameters:
-        - $ref: '#/components/parameters/videoId'
         - $ref: '#/components/parameters/commentId'
-  /api/users/{userId}/history/:
+  /api/users/history/:
     get:
-      summary: Get the history of videos the specific user tried to get
+      summary: Get the history of videos of the user authentified by the token bearer.
       tags:
         - History
       responses:
@@ -414,8 +428,7 @@ paths:
           description: >-
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: userId
-      parameters:
-        - $ref: '#/components/parameters/userId'
+      parameters: []
   /api/users/{userId}/likes/Videos/:
     get:
       summary: Get the liked or disliked videos Id by one specific user.
@@ -501,4 +514,3 @@ paths:
             of the following properties: videoId
       parameters:
         - $ref: '#/components/parameters/videoId'
-

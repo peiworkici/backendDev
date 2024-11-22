@@ -1,0 +1,75 @@
+import Video from '../models/video.js';
+import Comment from '../models/comment.js';
+
+const createComment = async (req, res) => {
+    try {
+        if(!req.body.content || !req.params.videoId){
+            return res.status(400).json({error: "Missing parameters: You must provide a content of the comment and the videoId"});
+        }
+        const videoId = req.params.videoId;
+        const userId = req.auth.userId;
+        const video = await Video.findById(videoId);
+        if(!video){
+            return res.status(404).json({error: "Video not found"});
+        }
+        const newComment = new Comment({
+            userId: userId,
+            videoId: videoId,
+            content: req.body.content,
+            addedAt: new Date()
+        });
+        await newComment.save();
+        res.status(201).json({message: "Comment added to the video"});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to save the comment",error });
+    }
+}
+
+//get all comment about a specific video
+
+const getComments = async (req, res) => {
+    try {
+        if(!req.params.videoId){
+            return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
+        }
+        const videoId = req.params.videoId;
+        //const video = await Video.findById(videoId);
+        //if(!video){
+           // return res.status(404).json({error: "Video not found"});
+        //}
+        const comments = await Comment.find({videoId: videoId});
+        res.json({comments});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the comments",error });
+    }
+}
+
+//delete a comment by only the user who created it 
+
+const deleteComment = async (req, res) => {
+
+    try {
+        const userId = req.auth.userId;
+        if(!req.params.commentId) {
+            return res.status(400).json({error: "Missing parameters: You must provide a commentId"});
+        }
+        const commentId = req.params.commentId;
+        const comment = await Comment.findById(commentId);
+
+        if(!comment){
+            return res.status(404).json({error: "Comment not found"});
+        }
+        //console.log(userId);
+        //console.log(comment.userId);
+        if(userId !== comment.userId){
+            return res.status(403).json({error: "You are not allowed to delete this comment"});
+        }
+        await Comment.deleteOne({_id: commentId});
+        res.json({message: "Comment successfully deleted"});
+        
+    } catch (error) {
+        res.status(500).json({ error: "Failed to delete the comment",error });
+    }
+
+}
+export default { createComment, getComments, deleteComment };

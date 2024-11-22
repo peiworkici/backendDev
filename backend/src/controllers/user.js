@@ -44,16 +44,16 @@ const login = async (req, res) => {
 };
 
 const getUser = async (req, res) => {
- //const userId =  req.auth.userId;
+  const userId =  req.auth.userId;
   // GET /api/user/:email
-  const email = req.params.email;
-  console.log(email);
-  if(!email){
-    return res.status(400).json({error: "don't have email"}) ;
-  }
-  const user = await User.findOne({ email });
-  //const user = await User.findById(userId);
-  console.log(user);
+  //const email = req.params.email;
+  //console.log(email);
+  //if(!email){
+  //  return res.status(400).json({error: "don't have email"}) ;
+  //}
+  //const user = await User.findOne({ email });
+  const user = await User.findById(userId);
+  //console.log(user);
   if(user){
     res.json({user});
   }else{
@@ -61,4 +61,58 @@ const getUser = async (req, res) => {
   }
 }
 
-export default {signup, login, getUser};
+const updateUser = async (req, res) => {
+  const userId =  req.auth.userId;
+  if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
+    return res.status(400).json({ error: 'Missing parameters' });
+  }
+  //const targetUser = await User.findById(userId);
+  const filter = { _id: userId };
+    
+    const options = { upsert: true };
+    bcrypt.hash(req.body.password, 10)
+      .then(hash => {
+        const user = new User({
+            firstName : req.body.firstName,
+            lastName : req.body.lastName,
+            email : req.body.email,
+            password : hash,
+        });
+        user.updateOne(filter, user, options)
+          .then(() => res.status(201).json({ message: 'User information updated successfully'}))
+          .catch(error => res.status(400).json({ error }));
+      })
+      .catch(error => res.status(500).json({ error }));
+}
+
+
+const deleteUser =async (req, res) =>{ //delete one specific user information
+  const userId =  req.auth.userId;
+  //console.log(email);
+  //const email = req.params.email;
+  //if(!email){
+  //  return res.status(400).json({error: "can't find the user that want to delete"}) ;
+  //}
+  //const user = await User.findById(userId);
+  //console.log(user);
+  const filter = { _id: userId };
+  try{
+    const result = await movies.deleteOne(user);
+    //if(result){
+    //  res.json({message: "User delete successfully"});
+    //} else{
+    //  res.status(500).json({error:"operation failure"})
+    //}    
+    if (result.deletedCount === 1) {
+      res.json({message: "User delete successfully"});
+    } else {
+     res.status(500).json({error:"operation failure"});
+      }
+  }catch{
+    res.status(404).json({error: "can't find the user that want to delete"})
+  }
+  
+}
+
+
+export default {signup, login, getUser, updateUser, deleteUser};

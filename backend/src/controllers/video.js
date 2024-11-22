@@ -1,6 +1,6 @@
-import Video from '../models/Video.js'
+import Video from '../models/video.js'
 
-const  getVideos = async (req, res, next) => {
+const  getVideos = async (req, res) => {
     Video.find()
         .then( (videos) => res.status(200).json( videos ))
         .catch(err => res.status(400).json({err}))   

@@ -6,8 +6,17 @@ function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json({users});
+  } catch (error) {
+    res.status(500).json({ error: "Failed to get the users",error });
+  }
+}
+
 const signup = (req, res, next) => {
-  console.log(req.body);
+  //console.log(req.body);
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: 'Missing parameters' });
   }
@@ -131,4 +140,4 @@ const updateUser = async (req, res) => {
 }
 */
 
-export default {signup, login, getUser, updateUser, deleteUser};
+export default {signup, login, getUser, updateUser, getAllUsers,deleteUser};

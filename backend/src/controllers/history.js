@@ -16,17 +16,20 @@ const getHistory = async (req, res) => {
 
         const userId = req.auth.userId;
 
-        const history = await History.find({userId: userId}).lean(); //lean() to get a plain javascript object instead of a mongoose
+        const history = await History.find({userId: userId}); 
         //sort the history with most recent watched video
         history.sort((a, b) => b.watchedAt - a.watchedAt);
         //get des video  name 
-        for(let i=0; i<history.length; i++){
+        const result = [];
+        for(let i = 0; i < history.length; i++){
             const video = await Video.findById(history[i].videoId);
-            //console.log("*****hello",video);
-            history[i].videoName = video? video.name : null;
-            //history[i].videoName = video.name;
+            result.push({
+                videoId: video._id,
+                videoName: video.name,
+                watchedAt: history[i].watchedAt
+            });
         }
-        res.json({history});
+        res.json({history: result});
     } catch (error) {
         res.status(500).json({ error: "Failed to get the history",error });
     }

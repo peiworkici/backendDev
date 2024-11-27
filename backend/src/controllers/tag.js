@@ -4,7 +4,7 @@ import Video from '../models/video.js';
 const getTags = async (req, res) => {
     try {
         const tags = await Tag.find();
-        res.json({tags});
+        res.json({ tags: tags.map(tag => tag.name) });  
     } catch (error) {
         res.status(500).json({ error: "Failed to get the tags",error });
     }
@@ -20,8 +20,12 @@ const getVideoTags = async (req, res) => {
         if(!video){
             return res.status(404).json({error: "Video not found"});
         }
-        res.json({tags: video.tags});
-
+        const result = [];
+        for(let i = 0; i < video.tags.length; i++){
+            const tag = await Tag.findById(video.tags[i]);
+            result.push(tag.name);
+        }
+        res.json({ tags: result });
     } catch (error) {
         res.status(500).json({ error: "Failed to get the tags",error });
     }

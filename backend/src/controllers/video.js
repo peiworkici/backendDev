@@ -1,9 +1,53 @@
 import Video from '../models/video.js'
+import History from '../models/history.js'
+import Like from '../models/like.js'
+import Tag from '../models/tag.js'
+
+//get all videos
+const getallVideos = async (req, res) => {
+    try {
+        let videos = await Video.find();
+        res.json({videos});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the videos",error });
+    }
+}
+
 
 const  getVideos = async (req, res) => {
-    Video.find()
-        .then( (videos) => res.status(200).json( videos ))
-        .catch(err => res.status(400).json({err}))   
+    try {
+        let videos = await Video.find();
+        if (req.query.sort) {
+            console.log("sort");    
+            if(req.query.sort === "popular"){
+                console.log("pop sort");    
+
+                videos.sort((a, b) => b.numOfView - a.numOfView);
+            }else if(req.query.sort === "recent"){
+                videos.sort((a, b) => b.createdAt - a.createdAt);
+            }
+        }
+        if (req.query.tagName) {
+            console.log("tag");
+            const name = req.query.tagName;
+            const tag = await Tag.findOne({name: name});
+            videos = videos.filter(video => video.tags.includes(tag._id));
+        }
+        if (req.query.search) {
+            videos = videos.filter(video => video.name.includes(req.query.search));
+        }
+        const result = videos.map(video => {
+            return {
+                id: video._id,
+                name: video.name,
+                numOfView: video.numOfView,
+            }
+        });
+        res.json({result});
+
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the videos",error });
+    }  
 }
 const addVideo = (req, res, next) =>{
     if (!req.body.name || !req.body.description || !req.body.url ) {
@@ -12,10 +56,12 @@ const addVideo = (req, res, next) =>{
     const video = new Video({
         name : req.body.name,
         description : req.body.description,
-        like : req.body.like,
-        dislike: req.body.dislike,
-        viewed: req.body.viewed,
-        url: req.body.url
+        numOfLike : req.body.numOfLike,
+        numOfDislike: req.body.numOfDislike,
+        numOfView: req.body.numOfView,
+        url: req.body.url,
+        addedAt: new Date(),
+        tags: req.body.tags || []
     });
     video.save()
         .then( () => res.status(201).json({ message : "Video created"}) )
@@ -32,6 +78,21 @@ const addVideo = (req, res, next) =>{
 //         .catch(err => res.status(400).json({err}))
 
 // }
+
+
+const deleteVideo = async (req, res) => { 
+    try {
+        if(!req.params.videoId){
+            return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
+        }
+        const videoId = req.params.videoId;
+        await Video.deleteOne({_id: videoId});
+        res.json({message: "Video deleted successfully"});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to delete the video",error });
+    }
+}
+
 
 const getVideo = async (req, res) => {
     try {
@@ -56,11 +117,90 @@ const getVideo = async (req, res) => {
     }
 }
 
-const getTag = (req, res, next) => {}
-const getLikedVideo = (req, res, next) => {}
-const getLike = (req, res, next) => {}
-const getViews = (req, res, next) => {}
-const addLike = (req, res, next) => {}
+const getTag = (req, res) => {}
+
+const getLikedVideo = async (req, res) => {
+    try {
+        if(!req.body.isLike){
+            return res.status(400).json({error: "Missing parameters: You must provide the isLike in the query"});
+        }
+        const userId = req.auth.userId;
+        const isLike = req.query.isLike;
+        const comments = await Like.find({userId: userId});
+        //filter with isLike
+        res.json({videos: comments.map(comment => comment.videoId)})
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the liked video",error });
+    }
+}
+
+//get number of like or dislike of a video . like has a query param true and false for dislike
+const getLike = async (req, res) => { 
+    try {
+        if(!req.params.videoId){
+            return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
+        }
+        const videoId = req.params.videoId;
+        const like = req.query.isLike;
+        const video = await Video.findById(videoId);
+        if(!video){
+            return res.status(404).json({error: "Video not found"});
+        }
+        if (like) {
+            res.json({numOfLike: video.numOfLike});
+        } else {
+            res.json({numOfDislike: video.numOfDislike});
+        }
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the number of like",error });
+    }
+}
+const getViews = async (req, res) => {
+    try {
+        if(!req.params.videoId){
+            return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
+        }
+        const videoId = req.params.videoId;
+        const video = await Video.findById(videoId);
+        if(!video){
+            return res.status(404).json({error: "Video not found"});
+        }
+        res.json({numOfView: video.numOfView});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the number of view",error });
+    }
+}
+const addLike = async (req, res) => {
+    try {
+
+        if(!req.params.videoId || !req.body.isLike){
+            return res.status(400).json({error: "Missing parameters: You must provide a videoId and isLike in the body"});
+        }
+        const userId = req.auth.userId;
+        const videoId = req.params.videoId;
+        const isLike = req.body.isLike;
+        const video = await Video.findById(videoId);
+        
+        if (!video) {
+            return res.status(404).json({error: "Video not found"});
+        }
+
+        const newLike = new Like({
+            userId: userId,
+            videoId: videoId,
+            isLike: isLike,
+        });
+        await newLike.save();
+        if (isLike) {
+            await Video.updateOne({_id: videoId},{$inc: {numOfLike: 1}});
+        } else {
+            await Video.updateOne({_id: videoId},{$inc: {numOfDislike: 1}});
+        }
+        res.json({message: "Like added successfully"});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to add the like",error });
+    }
+}
 
 
 export default {
@@ -71,5 +211,7 @@ export default {
     getLikedVideo,
     getLike,
     getViews,
-    addLike
+    addLike,
+    deleteVideo,
+    getallVideos
 }

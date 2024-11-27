@@ -19,7 +19,7 @@ const createComment = async (req, res) => {
             addedAt: new Date()
         });
         await newComment.save();
-        res.status(201).json({message: "Comment added to the video"});
+        res.status(201).json({message: "Comment successfully added to the video"});
     } catch (error) {
         res.status(500).json({ error: "Failed to save the comment",error });
     }
@@ -38,9 +38,30 @@ const getComments = async (req, res) => {
            // return res.status(404).json({error: "Video not found"});
         //}
         const comments = await Comment.find({videoId: videoId});
-        res.json({comments});
+        res.json({comments: comments.map(comment => {
+            return {
+                id: comment._id,
+                content: comment.content,
+            } 
+        })});
     } catch (error) {
         res.status(500).json({ error: "Failed to get the comments",error });
+    }
+}
+
+const getComment = async (req, res) => {
+    try {
+        if(!req.params.commentId){
+            return res.status(400).json({error: "Missing parameters: You must provide a commentId"});
+        }
+        const commentId = req.params.commentId;
+        const comment = await Comment.findById(commentId);
+        if(!comment){
+            return res.status(404).json({error: "Comment not found"});
+        }
+        res.json({comment});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the comment",error });
     }
 }
 
@@ -59,8 +80,6 @@ const deleteComment = async (req, res) => {
         if(!comment){
             return res.status(404).json({error: "Comment not found"});
         }
-        //console.log(userId);
-        //console.log(comment.userId);
         if(userId !== comment.userId){
             return res.status(403).json({error: "You are not allowed to delete this comment"});
         }
@@ -72,4 +91,4 @@ const deleteComment = async (req, res) => {
     }
 
 }
-export default { createComment, getComments, deleteComment };
+export default { createComment, getComments, deleteComment, getComment };

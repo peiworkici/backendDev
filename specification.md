@@ -35,6 +35,8 @@ Our API is designed for basic management features such as retrieving videos, sav
   + The user can take screenshot within the platform and the screenshot is organized by the order of time. (**if time permits**)
   + The user can make pinpoint that he/she think important during the time length of the video. (**if time permits**)
 
+#### NB: In our case we consider that search for a specific video is consider as watch that video.
+
 ### Administrator:
 - User management:
   + The admin should be able to create and delete users.
@@ -45,25 +47,24 @@ Our API is designed for basic management features such as retrieving videos, sav
   + The admin can delete comments of the video.
 
 The corresponding Use Case diagram is showed below:
-![Use case diagram](NGS-usecase-diagram.jpeg)
+![Use case diagram](ngs_usecase_diagram.jpeg)
 
 And the corresponding class diagram and description are:
 
-![Class diagram](NGS-class-diagram.jpeg)
-Our API contains the following information: Person, User, Admin,  Video, Comment, History, Tag.
-Person: A person has a Pid, Accountname, Password, RoleId and . A person can either be a user or an administrator. The id should be unique.
+![Class diagram](ngs_class_diagram.jpeg)
+Our API contains the following information: User,  Video, Comment, History, Tag.
 
-User: A user can register and then search videos and leave comments. The user has a name, family name, gender.
+User: A user can register and then search videos, leave comments or like videos. The user has an email, a password, a firstName and a lastName.
 
-Admin:The administrator can manage the system. An administrator can add or delete or update videos. And can also manage the users by adding or deleting or updating user information. The administrator can delete comments.
+Video: The system has many videos. Each video has a name, description, number of likes and dislike, URL and number of viewed times.
 
-Video: The system has many videos. Each video has an id(unique), name, description, number of likes and dislike, URL and number of viewed times.
-
-Comment:The user can leave comments, each comment has an id, content, and corresponding Videoid and userid.
-
-History: Here store the watch history. Hid, Vid, Uid and time of generated.
+Comment: The user can leave comments, each comment has a content, and correspond to a specific video.
 
 Tag: Each video has zero to more Tags which can be used to search and classify for the video. For example a tag can be 'Physics', 'Beginners'.
+
+User can watch videos and at a specific time. This will constitute de history of the user.
+User can like or dislike videos.
+
 
 ## Non-functional requirement
 1. Usability: The endpoints of the API should follow RESTful convention for ease of use.

@@ -10,6 +10,19 @@ const getTags = async (req, res) => {
     }
 }
 
+const getTag = async (req, res) => {
+    try {
+        if(!req.params.tagId){
+            return res.status(400).json({error: "Missing parameters: You must provide a tagId"});
+        }
+        const tagId = req.params.tagId;
+        const tag = await Tag.findById(tagId);
+        res.json({tag});
+    } catch (error) {
+        res.status(500).json({ error: "Failed to get the tag",error });
+    }
+}
+
 const getVideoTags = async (req, res) => {
     try {
         if(!req.params.videoId){
@@ -30,4 +43,4 @@ const getVideoTags = async (req, res) => {
         res.status(500).json({ error: "Failed to get the tags",error });
     }
 }
-export default { getTags, getVideoTags };
+export default { getTags, getVideoTags, getTag};

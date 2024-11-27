@@ -121,14 +121,19 @@ const getTag = (req, res) => {}
 
 const getLikedVideo = async (req, res) => {
     try {
-        if(!req.body.isLike){
+        if(!req.query.isLike){
             return res.status(400).json({error: "Missing parameters: You must provide the isLike in the query"});
         }
+        console.log("liked video");
         const userId = req.auth.userId;
         const isLike = req.query.isLike;
-        const comments = await Like.find({userId: userId});
+        const videos = await Like.find({userId: userId});
+        console.log("hio",isLike );
+
+        const result = videos.filter((video) => video.isLike == isLike);
+        console.log("hi",result);
         //filter with isLike
-        res.json({videos: comments.map(comment => comment.videoId)})
+        res.json({videos: result.map(vid => vid.videoId)})
     } catch (error) {
         res.status(500).json({ error: "Failed to get the liked video",error });
     }

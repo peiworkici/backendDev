@@ -256,6 +256,14 @@ paths:
       responses:
         '200':
           description: User logged successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: the user's token that they must use to authenticate, valid for 24 hours. 
         '400':
           description: Error originating from the client side
       requestBody:
@@ -511,7 +519,7 @@ paths:
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: userId
       parameters: []
-  /api/users/{userId}/likes/Videos/:
+  /api/users/likes/videos/:
     get:
       summary: Get the liked or disliked videos Id by one specific user.
       tags:
@@ -532,7 +540,6 @@ paths:
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: userId
       parameters:
-        - $ref: '#/components/parameters/userId'
         - $ref: '#/components/parameters/isLike'  
   /api/videos/{videoId}/like/:
     get: 

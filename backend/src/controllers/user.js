@@ -42,7 +42,7 @@ const signup = (req, res, next) => {
 const login = async (req, res) => {
 
   if(!req.body.email || !req.body.password) {
-    return res.status(400).json({ error: 'Missing parameters' });
+    return res.status(400).json({ error: 'Missing parameters: you must specified the email and password' });
   }
   const { email, password } = req.body;
   console.log(password);

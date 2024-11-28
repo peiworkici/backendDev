@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "mocha",
     "clean": "rm -r node_modules pnpm-lock.yaml",
     "start": "nodemon src/server.js"
   },

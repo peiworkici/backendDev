@@ -45,6 +45,9 @@ components:
         url:
           required: true
           type: string
+        addedAt:
+          required: false
+          type: string
     Tag:
       type: object
       properties:
@@ -119,6 +122,14 @@ components:
       in: path
       required: true
       description: The unique Id of a video.
+      schema:
+        type: string
+        default: 42
+    tagId:
+      name: tagId
+      in: path
+      required: true
+      description: The unique Id of a tag.
       schema:
         type: string
         default: 42
@@ -328,6 +339,23 @@ paths:
       parameters:
         - $ref: '#/components/parameters/offsetParam'
         - $ref: '#/components/parameters/limitParam'
+  /api/tags/{tagId}/:
+     get:
+      tags: [Tag]
+      summary:   Retrieve detailed information about a specific tag.
+      responses:
+        '200':
+          description: The tag specified was correctly retrieved
+          content:
+            application/json:
+              schema:
+                $ref : "#/components/schemas/Tag"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/tagId"
   /api/videos/{videoId}/tags/:
     get:
       tags: [Tag]

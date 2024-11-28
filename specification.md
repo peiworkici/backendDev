@@ -47,7 +47,7 @@ Our API is designed for basic management features such as retrieving videos, sav
   + The admin can delete comments of the video.
 
 The corresponding Use Case diagram is showed below:
-![Use case diagram](ngs_usecase_diagram.jpeg)
+![Use case diagram](ngs_usecase_diagram.png)
 
 And the corresponding class diagram and description are:
 

@@ -339,7 +339,14 @@ paths:
               schema:
                 type: array
                 items:
-                  type: string
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: tag id
+                    name:
+                      type: string
+                      description: tag name
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':

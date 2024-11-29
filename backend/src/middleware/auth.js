@@ -9,8 +9,6 @@ const verifyToken = (req, res, next) => {
     const token = req.headers.authorization.split(' ')[1];
     try {
         const decodedToken = jwt.verify(token, 'RANDOM_TOKEN_SECRET');
-        //console.log("decoded token ",decodedToken);
-
         const userId = decodedToken.userId;
         if (userId < 0) {
             return res.status(400).json({ error: 'Invalid user ID' });
@@ -22,11 +20,8 @@ const verifyToken = (req, res, next) => {
         next();
     }
     catch (error) {
-        console.log("error",error);
         return res.status(401).json({ error: error.message });
     }
-    
-    
-    }
+}
 
 export default {verifyToken};

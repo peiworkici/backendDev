@@ -21,22 +21,21 @@ const createComment = async (req, res) => {
         await newComment.save();
         res.status(201).json({message: "Comment successfully added to the video"});
     } catch (error) {
-        res.status(500).json({ error: "Failed to save the comment",error });
+        res.status(500).json({ message: "Failed to save the comment", error: error });
     }
 }
 
 //get all comment about a specific video
-
 const getComments = async (req, res) => {
     try {
         if(!req.params.videoId){
             return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
         }
         const videoId = req.params.videoId;
-        //const video = await Video.findById(videoId);
-        //if(!video){
-           // return res.status(404).json({error: "Video not found"});
-        //}
+        const video = await Video.findById(videoId);
+        if (!video) {
+           return res.status(404).json({error: "Video not found"});
+        }
         const comments = await Comment.find({videoId: videoId});
         res.json({comments: comments.map(comment => {
             return {
@@ -45,7 +44,7 @@ const getComments = async (req, res) => {
             } 
         })});
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the comments",error });
+        res.status(500).json({ error: error, message: "Failed to get the video comments"});
     }
 }
 
@@ -61,7 +60,7 @@ const getComment = async (req, res) => {
         }
         res.json({comment});
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the comment",error });
+        res.status(500).json({ message: "Failed to get the comment", error: error });
     }
 }
 
@@ -87,7 +86,7 @@ const deleteComment = async (req, res) => {
         res.json({message: "Comment successfully deleted"});
         
     } catch (error) {
-        res.status(500).json({ error: "Failed to delete the comment",error });
+        res.status(500).json({ message: "Failed to delete the comment", error: error });
     }
 
 }

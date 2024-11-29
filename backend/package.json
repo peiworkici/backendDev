@@ -5,7 +5,9 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "mocha --exit",
+    "coverage": "c8 npm run test",
+    "report": "c8 --reporter=html npm run test ",
     "clean": "rm -r node_modules pnpm-lock.yaml",
     "start": "nodemon src/server.js"
   },
@@ -14,11 +16,15 @@
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^5.1.1",
+    "c8": "^10.1.2",
+    "chai": "^5.1.2",
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
+    "mocha": "^10.8.2",
     "mongoose": "^8.5.2",
     "mongoose-unique-validator": "^5.0.1",
-    "nodemon": "^3.1.4"
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
   }
 }

@@ -6,6 +6,7 @@ function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find();
@@ -16,12 +17,11 @@ const getAllUsers = async (req, res) => {
 }
 
 const signup = (req, res, next) => {
-  //console.log(req.body);
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
-    return res.status(400).json({ error: 'Missing parameters' });
+    return res.status(400).json({ error: "error", message:'Missing parameters' });
   }
   if (!validateEmail(req.body.email)) { 
-    return res.status(400).json({ error: 'Invalid email format. Please specify a valid email' });
+    return res.status(400).json({ error: 'error', message:'Invalid email format. Please specify a valid email' });
   }
   bcrypt.hash(req.body.password, 10)
     .then(hash => {
@@ -33,16 +33,15 @@ const signup = (req, res, next) => {
       });
       user.save()
         .then(() => res.status(201).json({ message: 'User created !'}))
-        .catch(error => res.status(400).json({error: error, message: "User already exist" }));
+        .catch(error => res.status(400).json({ error: "error", message: "User already exist" }));
     })
-    .catch(error => res.status(500).json({ error }));
-
+    .catch(error => res.status(500).json({ error: "error", message: "Server problem" }));
 };
 
 const login = async (req, res) => {
 
   if(!req.body.email || !req.body.password) {
-    return res.status(400).json({ error: 'Missing parameters: you must specified the email and password' });
+    return res.status(400).json({ error: "error", message: 'Missing parameters: you must specified the email and password' });
   }
   const { email, password } = req.body;
   console.log(password);
@@ -56,20 +55,14 @@ const login = async (req, res) => {
      return;
     }
   }
-  res.status(401).json({status: false, message: 'Wrong email/password'});
+  res.status(401).json({status: 'false', message: 'Wrong email/password'});
+
 };
 
 const getUser = async (req, res) => {
   const userId =  req.auth.userId;
-  // GET /api/user/:email
-  //const email = req.params.email;
-  //console.log(email);
-  //if(!email){
-  //  return res.status(400).json({error: "don't have email"}) ;
-  //}
-  //const user = await User.findOne({ email });
+
   const user = await User.findById(userId);
-  //console.log(user);
   if(user){
     res.json({user});
   }else{
@@ -91,7 +84,6 @@ const updateUser = async (req, res) => {
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: 'Missing parameters' });
   }
-  //const targetUser = await User.findById(userId);
   const filter = { _id: userId };
     
     const options = { upsert: true };
@@ -110,34 +102,5 @@ const updateUser = async (req, res) => {
       .catch(error => res.status(500).json({ error }));
 }
 
-
-/*const deleteUser =async (req, res) =>{ //delete one specific user information
-  const userId =  req.auth.userId;
-  //console.log(email);
-  //const email = req.params.email;
-  //if(!email){
-  //  return res.status(400).json({error: "can't find the user that want to delete"}) ;
-  //}
-  //const user = await User.findById(userId);
-  //console.log(user);
-  const filter = { _id: userId };
-  try{
-    const result = await movies.deleteOne(user);
-    //if(result){
-    //  res.json({message: "User delete successfully"});
-    //} else{
-    //  res.status(500).json({error:"operation failure"})
-    //}    
-    if (result.deletedCount === 1) {
-      res.json({message: "User delete successfully"});
-    } else {
-     res.status(500).json({error:"operation failure"});
-      }
-  }catch{
-    res.status(404).json({error: "can't find the user that want to delete"})
-  }
-  
-}
-*/
 
 export default {signup, login, getUser, updateUser, getAllUsers,deleteUser};

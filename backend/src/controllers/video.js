@@ -87,7 +87,7 @@ const deleteVideo = async (req, res) => {
         }
         const videoId = req.params.videoId;
         await Video.deleteOne({_id: videoId});
-        res.json({message: "Video deleted successfully"});
+        res.status(200).json({message: "Video deleted successfully"});
     } catch (error) {
         res.status(500).json({ error: "Failed to delete the video",error });
     }

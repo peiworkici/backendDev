@@ -7,14 +7,14 @@ import Tag from '../models/tag.js'
 const getallVideos = async (req, res) => {
     try {
         let videos = await Video.find();
-        res.json({videos});
+        res.status(200).json({videos});
     } catch (error) {
         res.status(500).json({ error: "Failed to get the videos",error });
     }
 }
 
 
-const  getVideos = async (req, res) => {
+const getVideos = async (req, res) => {
     try {
         let videos = await Video.find();
         if (req.query.sort) {

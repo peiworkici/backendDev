@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "test": "mocha --exit",
+    "test": "mocha",
     "coverage": "c8 npm run test",
     "report": "c8 --reporter=html npm run test ",
     "clean": "rm -r node_modules pnpm-lock.yaml",
@@ -22,7 +22,8 @@
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "mocha": "^10.8.2",
-    "mongoose": "^8.5.2",
+    "mongodb": "^6.11.0",
+    "mongoose": "^8.8.3",
     "mongoose-unique-validator": "^5.0.1",
     "nodemon": "^3.1.4",
     "supertest": "^7.0.0"

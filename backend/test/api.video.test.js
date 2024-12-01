@@ -1,4 +1,4 @@
-import sinon from "sinon"
+//import sinon from "sinon"
 import videoCtrl from '../src/controllers/video.js'
 import Video from "../src/models/video.js"
 import History from "../src/models/history.js";

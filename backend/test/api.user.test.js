@@ -1,7 +1,9 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import {expect} from 'chai';
-import { describe } from 'mocha';
+//import user from '../src/controllers/user.js';
+//import { beforeEach } from 'mocha';
+//import {describe} from 'mocha';
 
 
 describe('POST /register/', function() {
@@ -124,26 +126,25 @@ status(500) need to implement
 
 
 
-
-    describe.only('POST /login/', function() {
-/* need to implement!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    describe('POST /login/', function() {
         it('should correctly login user, returns a token used for futher request upon successful login.', async() => {
-            const email="abc@pro.fr";
+            const email="abcde@pro.fr";
             const password="123456";
     
             let response = await request(app)
                 .post('/login/')
                 .send({
-                    //email: email,
+                    email: email,
                     password: password
                 })
       
             expect(response.statusCode).to.be.equal(200);
-            expect(response.body.token).to.be.equal('');
+            //here not sure if should compare the token!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ //           expect(response.body.token).to.be.equal("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzMwNjc5NTYsImV4cCI6MTczMzE1NDM1Nn0.gzwaaiTGdLDGOC1TEQygiE40bvBlMHB34H2duMIRTqE");
        });
-*/
+
         it('should not correctly login user, due to missing input parameter.', async() => {
-            const email="abc@pro.fr";
+            const email="abcde@pro.fr";
             const password="123456";
     
             let response = await request(app)
@@ -152,7 +153,7 @@ status(500) need to implement
                     //email: email,
                     password: password
                 })
-                let response2 = await request(app)
+                let response1 = await request(app)
                 .post('/login/')
                 .send({
                     email: email,
@@ -160,11 +161,15 @@ status(500) need to implement
                 })
       
             expect(response.statusCode).to.be.equal(400);
-            expect(response.body.message).to.be.equal('Missing parameters: you must specified the email and password');
+            expect(response.body.message).to.be.equal('Missing parameters: you must specified the email and password' );
+            expect(response1.statusCode).to.be.equal(400);
+            expect(response1.body.message).to.be.equal('Missing parameters: you must specified the email and password' );
+
        });
+    });
 
 
- /*      it.only('should not correctly login user, due to wrong password/email.', async() => {
+        it('should not correctly login user, due to wrong password/email.', async() => {
         const email="abc@pro.fr";
         const password="12345689101112";
 
@@ -189,24 +194,73 @@ status(500) need to implement
         expect(response1.statusCode).to.be.equal(401);
         expect(response1.body.message).to.be.equal('Wrong email/password');
    });
-   */
+   
+ 
 
-
-
-
-/*   describe('Get /api/users/', function() {
-            it("should correctly Retrieve a user's profile ", async() => {
-       
+   describe('Get /api/users/', function() {
+  //  let token=null;
+ /*   beforeEach(async () => {
+        let response = await request(app)
+            .post('/login/')
+            .send({
+                email: "abcde@pro.fr",
+                password: "123456"
+            });
+         token = response.body.token;
+         return response;
+    });*/
+            it("should correctly retrieve a user's profile ", async() => {
+                let token=null;
                 let response = await request(app)
-                    .post('/login/')
-                   
-                    })
-          
-                expect(response.statusCode).to.be.equal(200);
-                expect(response.body.message).to.be.equal('');
-           });
+                .post('/login/')
+                .send({
+                    email: "abcde@pro.fr",
+                    password: "123456"
+                })
+                token = response.body.token;
+                
+                let user=({
+                    email: "abcde@pro.fr",
+                    firstname: "carmelle",
+                    lastname: "Belle"
+                });
+    //            console.log(token);
+                let response1 = await request(app)
+                    .get('/api/users/')
+                    .set('Authorization', 'Bearer '+token)
+                    .timeout(10000);
+                console.log(token);
+                expect(response1.statusCode).to.be.equal(200);
+                expect(response1.json).to.be.equal({user});
+ 
+            });
         });
 
-*/
+/*
 
-    }); 
+    describe('Put /api/users/', function() {
+        it("should correctly update a user's profile. ", async() => {
+   
+            let response = await request(app)
+                .post('/api/users/')
+               
+                })
+      
+            expect(response.statusCode).to.be.equal(200);
+            expect(response.body.message).to.be.equal('');
+       });
+
+
+       describe('Delete /api/users/', function() {
+        it("should correctly delete a user's profile ", async() => {
+   
+            let response = await request(app)
+                .post('/api/users/')
+                
+                })
+      
+            expect(response.statusCode).to.be.equal(200);
+            expect(response.body.message).to.be.equal('');
+       });
+  
+*/

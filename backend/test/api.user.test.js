@@ -17,7 +17,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(201);
         expect(response.body.message).to.be.equal("User created !");
@@ -26,7 +26,7 @@ describe('POST /register/', function () {
     it('should not correctly register a new user, because the email is already exsiting.', async () => {
         const firstName = "carmelle";
         const lastName = "Belle";
-        const email = "abcde@pro.fr";
+        const email = "abcdef@pro.fr";
         const password = "123456";
 
         let response = await request(app)
@@ -36,7 +36,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal("User already exist");
@@ -55,7 +55,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal("Invalid email format. Please specify a valid email");
@@ -75,7 +75,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         let response1 = await request(app)
             .post('/register/')
@@ -84,7 +84,7 @@ describe('POST /register/', function () {
                 //lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
         let response2 = await request(app)
             .post('/register/')
             .send({
@@ -92,7 +92,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 //email: email,
                 password: password
-            })
+            });
         let response3 = await request(app)
             .post('/register/')
             .send({
@@ -100,7 +100,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 //password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal("Missing parameters");
@@ -126,7 +126,7 @@ describe('POST /login/', function () {
             .send({
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(200);
     });
@@ -140,13 +140,13 @@ describe('POST /login/', function () {
             .send({
                 //email: email,
                 password: password
-            })
+            });
         let response1 = await request(app)
             .post('/login/')
             .send({
                 email: email,
                 //password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal('Missing parameters: you must specified the email and password');
@@ -168,13 +168,13 @@ describe('POST /login/', function () {
             .send({
                 email: email,
                 password: password
-            })
+            });
         let response1 = await request(app)
             .post('/login/')
             .send({
                 email: email1,
                 password: password1
-            })
+            });
 
         expect(response.statusCode).to.be.equal(401);
         expect(response.body.message).to.be.equal('Wrong email/password');
@@ -192,13 +192,13 @@ describe('Get /api/users/', function () {
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcde@pro.fr",
+                email: "abcdef@pro.fr",
                 password: "123456"
-            })
+            });
         token = response_login.body.token;
 
         let user = ({
-            email: "abcde@pro.fr",
+            email: "abcdef@pro.fr",
             firstName: "carmelle",
             lastName: "Belle"
         });
@@ -222,6 +222,35 @@ describe('Get /api/users/', function () {
     });
 });
 
+describe('Put /api/users/', function () {
+    it("should correctly update a user's profile. ", async () => {
+        let token = null;
+        const firstName = "carmelleee";
+        const lastName = "Belleee";
+        const email = "abcdef@pro.fr";
+        const password = "123456";
+        let response_login = await request(app)
+            .post('/login/')
+            .send({
+                email: "abcdef@pro.fr",
+                password: "123456"
+            });
+        token = response_login.body.token;
+
+        let response_update = await request(app)
+            .put('/api/users/')
+            .set('Authorization', 'Bearer ' + token)
+            .send({
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                password: password
+            });
+        expect(response_update.statusCode).to.be.equal(201);
+        expect(response_update.body.message).to.be.equal('User information updated successfully'); 
+    });
+ /* 400, 500*/
+});
 
 describe('Delete /api/users/', function () {
     it("should correctly delete a user's profile ", async () => {
@@ -229,9 +258,9 @@ describe('Delete /api/users/', function () {
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcde@pro.fr",
+                email: "abcdef@pro.fr",
                 password: "123456"
-            })
+            });
         token = response_login.body.token;
         let response_delete = await request(app)
             .delete('/api/users/')
@@ -254,32 +283,5 @@ describe('Delete /api/users/', function () {
 });
 
 
-describe('Put /api/users/', function () {
-    it("should correctly update a user's profile. ", async () => {
-        let token = null;
-        const firstName = "carmelleee";
-        const lastName = "Belleee";
-        const email = "abcde@pro.fr";
-        const password = "123456";
-        let response_login = await request(app)
-            .post('/login/')
-            .send({
-                email: "abcde@pro.fr",
-                password: "123456"
-            })
-        token = response_login.body.token;
 
-        let response_update = await request(app)
-            .post('/api/users/')
-            .set('Authorization', 'Bearer ' + token)
-            .send({
-                firstName: firstName,
-                lastName: lastName,
-                email: email,
-                password: password
-            });
-        expect(response_update.statusCode).to.be.equal(201);
-        //  expect(response_update.body.message).to.be.equal('User information updated successfully'); 
-    });
- /* 400, 500*/
-});
+

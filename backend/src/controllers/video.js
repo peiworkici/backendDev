@@ -101,6 +101,9 @@ const getVideo = async (req, res) => {
         }
         const videoId = req.params.videoId;
         const video = await Video.findById(videoId);
+        if(!video){
+            return res.status(404).json({error: "Video not found"});
+        }
         //add the video to the history
         const userId = req.auth.userId;
         const newHistory = new History({

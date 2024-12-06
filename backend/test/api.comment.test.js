@@ -1,16 +1,17 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
-//import { describe } from 'mocha';
+import { describe } from 'mocha';
 
-//before eacch test, we should have a token. so login first , get the token, then use it in the other tests
+//before eacch test, we should have a token. 
+// so login first , get the token, then use it in the other tests
 let token = null;
 let notUserToken = null;
-let invalidId = 'invalidId';
-let validVideoId = '673fc4c839997f9f01cfacb1',
+const invalidId = 'invalidId';
+const validVideoId = '673fc4c839997f9f01cfacb1',
     notFoundVideoId = '673fc4c839997f9f01cfacb2';
 
-let contentTest = 'Good video';
+const contentTest = 'Good video';
 let commentIdTest = null;
 before(async () => {
     let response = await request(app)
@@ -158,7 +159,7 @@ describe('DELETE /api/comments/:commentId/', function () {
     });
 
     it('should return 403 because user is not allowed to delete this comment', async () => {
-        let id = '67497dd852b4bb239b193167'
+        let id = '67497dd852b4bb239b193167';
         let response = await request(app)
             .delete(`/api/comments/${id}/`)
             .set('Authorization', 'Bearer ' + notUserToken);

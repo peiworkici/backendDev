@@ -7,5 +7,5 @@ router.post('/login/', userCtrl.login);
 router.get('/api/users/', userCtrl.getUser);
 router.delete('/api/users/',userCtrl.deleteUser);
 router.put('/api/users/', userCtrl.updateUser);
-router.get('/api/users/all/', userCtrl.getAllUsers);
+//router.get('/users/all/', userCtrl.getAllUsers);
 export default router;

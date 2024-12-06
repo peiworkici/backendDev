@@ -45,6 +45,9 @@ components:
         url:
           required: true
           type: string
+        addedAt:
+          required: false
+          type: string
     Tag:
       type: object
       properties:
@@ -122,6 +125,14 @@ components:
       schema:
         type: string
         default: 42
+    tagId:
+      name: tagId
+      in: path
+      required: true
+      description: The unique Id of a tag.
+      schema:
+        type: string
+        default: 42
     commentId:
       name: commentId
       in: path
@@ -132,7 +143,7 @@ components:
     search:
       name: search
       in: query
-      description: The keyword when researching for videos (for instance search with a specific title, description, etc.)
+      description: The keyword when researching for videos (for instance search with a specific name, description, etc.)
       required: false
       schema:
         type: string
@@ -158,6 +169,7 @@ components:
       required: true
       schema:
         type: boolean
+        default: true
   responses:
     UnauthorizedError:
       description: Access token is missing or invalid
@@ -244,6 +256,14 @@ paths:
       responses:
         '200':
           description: User logged successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: the user's token that they must use to authenticate, valid for 24 hours. 
         '400':
           description: Error originating from the client side
       requestBody:
@@ -270,14 +290,16 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  videoId:
-                    type: string
-                    description: video id
-                  videoTitle:
-                    type: string
-                    description: video title
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: video id
+                    name:
+                      type: string
+                      description: video name
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -315,7 +337,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Tag"
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: tag id
+                    name:
+                      type: string
+                      description: tag name
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -323,17 +354,36 @@ paths:
       parameters:
         - $ref: '#/components/parameters/offsetParam'
         - $ref: '#/components/parameters/limitParam'
+  /api/tags/{tagId}/:
+     get:
+      tags: [Tag]
+      summary:   Retrieve detailed information about a specific tag.
+      responses:
+        '200':
+          description: The tag specified was correctly retrieved
+          content:
+            application/json:
+              schema:
+                $ref : "#/components/schemas/Tag"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '400':
+          description: Error originating from the client side
+      parameters:
+        - $ref: "#/components/parameters/tagId"
   /api/videos/{videoId}/tags/:
     get:
       tags: [Tag]
-      summary:   get all the tags associated to a specific video.
+      summary:   get all the name  of the tags associated to a specific video.
       responses:
         '200':
           description: The tags of the specific video were retreived
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Tag"
+                type: array
+                items:
+                  type: string
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -356,7 +406,11 @@ paths:
         content:
             application/json:
               schema:
-                type : string
+                type : object
+                properties:
+                  content:
+                    type: string
+                    description: A text representing the comment
       parameters:
         - $ref: "#/components/parameters/videoId"
     get:
@@ -368,7 +422,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/Comment"
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: comment id
+                    content:
+                      type: string
+                      description: comment content
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -395,6 +458,38 @@ paths:
       parameters:
         - $ref: "#/components/parameters/tagName"
   /api/comments/{commentId}/:
+    get:
+      summary: Get information about specific comment.
+      tags:
+        - Comment
+      responses:
+        '200':
+          description: Return information about a specific comment.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content:
+                    type: string
+                    description: comment content
+                  userId:
+                    type: string
+                    description: user id
+                  videoId:
+                    type: string
+                    description: video id
+                  addedAt:
+                    type: string
+                    description: date when the comment was added
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          description: >-
+            A 404 error is returned whenever the client incorrectly enters one
+            of the following properties: commentId
+      parameters:
+        - $ref: '#/components/parameters/commentId'
     delete:
       summary: Delete a specific comment.
       tags:
@@ -421,7 +516,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref : "#/components/schemas/history"
+                type: array
+                items: 
+                  $ref : "#/components/schemas/history"
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':
@@ -429,7 +526,7 @@ paths:
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: userId
       parameters: []
-  /api/users/{userId}/likes/Videos/:
+  /api/users/likes/videos/:
     get:
       summary: Get the liked or disliked videos Id by one specific user.
       tags:
@@ -450,7 +547,6 @@ paths:
             A 404 error is returned whenever the client incorrectly enters one
             of the following properties: userId
       parameters:
-        - $ref: '#/components/parameters/userId'
         - $ref: '#/components/parameters/isLike'  
   /api/videos/{videoId}/like/:
     get: 
@@ -463,7 +559,11 @@ paths:
           content:
             application/json:
               schema:
-                type: integer 
+                type: object
+                properties:
+                  numOfLike: 
+                    type: integer
+                    description: Number of like of the video
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':
@@ -491,7 +591,11 @@ paths:
         content:
           application/json:
             schema:
-              $ref : "#/components/schemas/likeDislike"
+              type : object
+              properties:
+                isLike:
+                  type: boolean
+                  description: A text representing the comment
       parameters:
         - $ref: '#/components/parameters/videoId'
   /api/videos/{videoId}/views/:
@@ -505,7 +609,11 @@ paths:
           content:
             application/json:
               schema:
-                type: integer 
+                type: object
+                properties:
+                  numOfView: 
+                    type: integer
+                    description: Number of view of the video
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':

@@ -4,15 +4,34 @@ import Video from '../models/video.js';
 const getTags = async (req, res) => {
     try {
         const tags = await Tag.find();
-        res.json({tags});
+        //res.json({ tags: tags.map(tag => tag.name) });  
+        res.json({ tags: tags });
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the tags",error });
+        res.status(500).json({ error: error, message: "Failed to get the tags" });
+    }
+}
+
+const getTag = async (req, res) => {
+    try {
+        // verifier si le tagId est vide ou juste des espaces
+
+        if (!req.params.tagId || req.params.tagId.trim() === "") {
+            return res.status(400).json({error: "Missing parameters: You must provide a tagId"});
+        }
+        const tagId = req.params.tagId;
+        const tag = await Tag.findById(tagId);
+        if (!tag) {
+            return res.status(404).json( {error: "Tag not found"});
+        }
+        res.json({tag});
+    } catch (error) {
+        res.status(500).json({ error: error, message: "Failed to get the tag" });
     }
 }
 
 const getVideoTags = async (req, res) => {
     try {
-        if(!req.params.videoId){
+        if(!req.params.videoId || req.params.videoId.trim() === "") {
             return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
         }
         const videoId = req.params.videoId;
@@ -20,10 +39,14 @@ const getVideoTags = async (req, res) => {
         if(!video){
             return res.status(404).json({error: "Video not found"});
         }
-        res.json({tags: video.tags});
-
+        const result = [];
+        for (const tagId of video.tags) {
+            const tag = await Tag.findById(tagId);
+            result.push(tag.name);
+        };
+        res.json({ tags: result });
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the tags",error });
+        res.status(500).json({ error: error, message: "Failed to get the video tags" });
     }
 }
-export default { getTags, getVideoTags };
+export default { getTags, getVideoTags, getTag};

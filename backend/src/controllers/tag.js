@@ -40,10 +40,10 @@ const getVideoTags = async (req, res) => {
             return res.status(404).json({error: "Video not found"});
         }
         const result = [];
-        for(let i = 0; i < video.tags.length; i++){
-            const tag = await Tag.findById(video.tags[i]);
+        for (const tagId of video.tags) {
+            const tag = await Tag.findById(tagId);
             result.push(tag.name);
-        }
+        };
         res.json({ tags: result });
     } catch (error) {
         res.status(500).json({ error: error, message: "Failed to get the video tags" });

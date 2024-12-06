@@ -41,7 +41,7 @@ const getComments = async (req, res) => {
             return {
                 id: comment._id,
                 content: comment.content,
-            } 
+            };
         })});
     } catch (error) {
         res.status(500).json({ error: error, message: "Failed to get the video comments"});

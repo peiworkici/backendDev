@@ -1,6 +1,6 @@
 import app from '../src/app.js';
 import request from 'supertest';
-import { expect, should } from 'chai';
+import { expect } from 'chai';
 //import { describe } from 'mocha';
 
 //before eacch test, we should have a token. so login first , get the token, then use it in the other tests

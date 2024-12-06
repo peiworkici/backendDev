@@ -1,7 +1,6 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
-//import user from '../src/controllers/user.js';
 
 describe('POST /register/', function () {
     it('should correctly register a new user.', async () => {

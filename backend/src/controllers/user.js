@@ -7,15 +7,6 @@ function validateEmail(email) {
 }
 
 
-const getAllUsers = async (req, res) => {
-  try {
-    const users = await User.find();
-    res.json({ users });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to get the users", error });
-  }
-}
-
 const signup = (req, res, next) => {
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: "error", message: 'Missing parameters' });
@@ -93,7 +84,7 @@ const updateUser = async (req, res) => {  //bug with one token, the user can mod
         email: req.body.email,
         password: hash,
       });
-      user.updateOne(filter, user, options)
+      User.updateOne(filter, user, options)
         .then(() => res.status(201).json({ message: 'User information updated successfully' }))
         .catch(error => res.status(400).json({ error }));
     })
@@ -101,4 +92,4 @@ const updateUser = async (req, res) => {  //bug with one token, the user can mod
 }
 
 
-export default { signup, login, getUser, updateUser, getAllUsers, deleteUser };
+export default { signup, login, getUser, updateUser, deleteUser };

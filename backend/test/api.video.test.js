@@ -7,66 +7,66 @@ let token = null;
 let notUserToken = null;
 const invalidId = 'invalidId';
 const validVideoId = '673fc4c839997f9f01cfacb1',
-    notFoundVideoId = '673fc4c839997f9f01cfacb2';
+  notFoundVideoId = '673fc4c839997f9f01cfacb2';
 
 const contentTest = 'Good video';
 let commentIdTest = null;
 before(async () => {
-    let response = await request(app)
-        .post('/login/')
-        .send({
-            email: "abc@example.com",
-            password: "12345"
-        });
-    token = response.body.token;
+  let response = await request(app)
+    .post('/login/')
+    .send({
+      email: "abc@example.com",
+      password: "12345"
+    });
+  token = response.body.token;
 });
 
 before(async () => {
-    let response = await request(app)
-        .post('/login/')
-        .send({
-            email: "hello@exemple.com",
-            password: "12345"
-        });
-    notUserToken= response.body.token;
+  let response = await request(app)
+    .post('/login/')
+    .send({
+      email: "hello@exemple.com",
+      password: "12345"
+    });
+  notUserToken = response.body.token;
 });
 
-describe("GET /api/videos", function(){
-  it("Should return all videos of the database", async ()=>{
+describe("GET /api/videos", function () {
+  it("Should return all videos of the database", async () => {
     let response = await request(app)
-        .get(`/api/videos`)
-        .set('Authorization', 'Bearer ' + token)
-        expect(response.statusCode).to.be.equal(200);
-        expect(response.body.result).to.be.an('array');
-        expect(response.body.result[0]).to.deep.equal({
-          id: '673fc4c839997f9f01cfacb1',
-          name: 'Jujutsu Kaisen',
-          numOfView: 500
-        });
+      .get(`/api/videos`)
+      .set('Authorization', 'Bearer ' + token)
+    expect(response.statusCode).to.be.equal(200);
+    expect(response.body.result).to.be.an('array');
+    expect(response.body.result[0]).to.deep.equal({
+      id: '673fc4c839997f9f01cfacb1',
+      name: 'Jujutsu Kaisen',
+      numOfView: 500
+    });
   })
 })
 
-describe("GET /api/videos/:videoId/", function(){
-  it("Should retrieve a specific video", async () =>{
+describe("GET /api/videos/:videoId/", function () {
+  it("Should retrieve a specific video", async () => {
     let response = await request(app)
       .get(`/api/videos/${validVideoId}`)
       .set('Authorization', 'Bearer ' + token)
 
     expect(response.body.video).to.deep.equal({
-          _id: '673fc4c839997f9f01cfacb1',
-          name: 'Jujutsu Kaisen',
-          description: 'Gojo le plus classe',
-          url: 'gojo.com',
-          __v: 0,
-          addedAt: '2024-11-22T11:58:37.374Z',
-          numOfDislike: 30,
-          numOfLike: 101,
-          numOfView: 500,
-          tags: [ '6745650bdd2cafe9533fd265' ]
+      _id: '673fc4c839997f9f01cfacb1',
+      name: 'Jujutsu Kaisen',
+      description: 'Gojo le plus classe',
+      url: 'gojo.com',
+      __v: 0,
+      addedAt: '2024-11-22T11:58:37.374Z',
+      numOfDislike: 30,
+      numOfLike: 101,
+      numOfView: 500,
+      tags: ['6745650bdd2cafe9533fd265']
     });
   })
 
-  it("Shouldn't retrieve a video", async ()=>{
+  it("Shouldn't retrieve a video", async () => {
     let response = await request(app)
       .get(`/api/videos/${notFoundVideoId}`)
       .set('Authorization', 'Bearer ' + token)
@@ -75,95 +75,103 @@ describe("GET /api/videos/:videoId/", function(){
   })
 })
 
-describe("GET /api/users/likes/videos/", function(){
-  it("Should retrieve all liked video by the user", async ()=>{
+describe("GET /api/users/likes/videos/", function () {
+  it("Should retrieve all liked video by the user", async () => {
     let response = await request(app)
       .get(`/api/videos/${validVideoId}`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
-      expect(response.statusCode).to.be.equal(200)
-    })
+      .query({ 'isLike': true })
+    expect(response.statusCode).to.be.equal(200)
   })
-  
-  describe("GET /api/videos/:videoId/like/", function(){
-    it("Should return the number of like for a specific video", async ()=>{
-      let response = await request(app)
+})
+
+describe("GET /api/videos/:videoId/like/", function () {
+  it("Should return the number of like for a specific video", async () => {
+    let response = await request(app)
       .get(`/api/videos/${validVideoId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
-      
-      expect(response.body.numOfLike).to.be.equal(101)
+      .query({ 'isLike': true })
+
+    expect(response.body.numOfLike).to.be.equal(101)
   })
 
-  it("Should return the number of dislike for a specific video", async ()=>{
+  it("Should return the number of dislike for a specific video", async () => {
     let response = await request(app)
-    .get(`/api/videos/${validVideoId}/like/`)
-    .set('Authorization', 'Bearer ' + token)
-    .query({'isLike': false});
+      .get(`/api/videos/${validVideoId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false });
     expect(response.body.numOfDislike).to.be.equal(30);
-})
+  })
 })
 
 
-  describe("GET /api/videos/:videoId/views/", function(){
-    it("Should return the number of like for a specific video", async ()=>{
-      let response = await request(app)
+describe("GET /api/videos/:videoId/views/", function () {
+  it("Should return the number of like for a specific video", async () => {
+    let response = await request(app)
       .get(`/api/videos/${validVideoId}/views/`)
       .set('Authorization', 'Bearer ' + token);
-      
-      expect(response.body.numOfView).to.be.equal(500);
+
+    expect(response.body.numOfView).to.be.equal(500);
   });
 })
 
-describe("POST /api/videos/:videoId/like/", function(){
-  it("Should increase the number of like for a specific video", async () =>{
-    let newId = "674567f113457244f960dfbc"; // intro proba
+describe("POST /api/videos/:videoId/like/", function () {
+  let newId = "674567f113457244f960dfbc"; // intro proba
+  it("Should increase the number of like for a specific video", async () => {
     // Get video likes firstly
     let response = await request(app)
       .get(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true});
-    
+      .query({ 'isLike': true });
+
     let likes = response.body.numOfLike;
-    console.log(likes);
     // Then likes two times
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': true });
 
     await request(app)
       .post(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .send({'isLike': true});
-
-    await request(app)
-      .post(`/api/videos/${newId}/like/`)
-      .set('Authorization', 'Bearer ' + token)
-      .send({'isLike': true});
+      .send({ 'isLike': true });
 
     // Get likes again
     response = await request(app)
       .get(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true});
+      .query({ 'isLike': true });
 
     expect(response.body.numOfLike).to.be.equal(likes + 2);
-    
-   // // The dislikes two times
-   // 
-   // await request(app)
-   // .post(`/api/videos/${newId}/like/`)
-   // .set('Authorization', 'Bearer ' + token)
-   // .query({'isLike': false})
-   // 
-   // await request(app)
-   // .post(`/api/videos/${validVideoId}/like/`)
-   // .set('Authorization', 'Bearer ' + token)
-   // .query({'isLike': false})
-//
-   // // Get likes again
-   // response = await request(app)
-   //   .get(`/api/videos/${newId}/like/`)
-   //   .set('Authorization', 'Bearer ' + token)
-   //   .query({'isLike': true})
-   // 
-   // expect(response.body.numOfLike).to.be.equal(likes-2)
+
+  })
+
+  it("Should decrease the number of dislikes", async () => {
+
+    let response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false });
+
+    let disLikes = response.body.numOfDislike;
+
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': false })
+
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': false })
+
+    // Get dislikes
+    response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false })
+
+    expect(response.body.numOfDislike).to.be.equal(disLikes + 2)
   })
 })
+

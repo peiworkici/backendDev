@@ -155,7 +155,7 @@ const getLike = async (req, res) => {
         if(!video){
             return res.status(404).json({error: "Video not found"});
         }
-        if (like) {
+        if (like === "true") {
             res.json({numOfLike: video.numOfLike});
         } else {
             res.json({numOfDislike: video.numOfDislike});

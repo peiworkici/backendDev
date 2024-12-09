@@ -99,8 +99,8 @@ describe("GET /api/users/likes/videos/", function(){
     let response = await request(app)
     .get(`/api/videos/${validVideoId}/like/`)
     .set('Authorization', 'Bearer ' + token)
-    .query({'isLike': false})
-    expect(response.body.numOfDislike).to.be.equal(30)
+    .query({'isLike': false});
+    expect(response.body.numOfDislike).to.be.equal(30);
 })
 })
 
@@ -109,10 +109,10 @@ describe("GET /api/users/likes/videos/", function(){
     it("Should return the number of like for a specific video", async ()=>{
       let response = await request(app)
       .get(`/api/videos/${validVideoId}/views/`)
-      .set('Authorization', 'Bearer ' + token)
+      .set('Authorization', 'Bearer ' + token);
       
-      expect(response.body.numOfView).to.be.equal(500)
-  })
+      expect(response.body.numOfView).to.be.equal(500);
+  });
 })
 
 describe("POST /api/videos/:videoId/like/", function(){
@@ -122,29 +122,29 @@ describe("POST /api/videos/:videoId/like/", function(){
     let response = await request(app)
       .get(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
+      .query({'isLike': true});
     
-    let likes = response.body.numOfLike
-    console.log(likes)
+    let likes = response.body.numOfLike;
+    console.log(likes);
     // Then likes two times
 
     await request(app)
       .post(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
+      .send({'isLike': true});
 
     await request(app)
       .post(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
+      .send({'isLike': true});
 
     // Get likes again
     response = await request(app)
       .get(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
-      .query({'isLike': true})
+      .query({'isLike': true});
 
-    expect(response.body.numOfLike).to.be.equal(likes + 2)
+    expect(response.body.numOfLike).to.be.equal(likes + 2);
     
    // // The dislikes two times
    // 

@@ -7,6 +7,15 @@ function validateEmail(email) {
 }
 
 
+// const getAllUsers = async (req, res) => {
+//   try {
+//     const users = await User.find();
+//     res.json({ users });
+//   } catch (error) {
+//     res.status(500).json({ error: "Failed to get the users", error });
+//   }
+// };
+
 const signup = (req, res, next) => {
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: "error", message: 'Missing parameters' });
@@ -69,6 +78,9 @@ const deleteUser = async (req, res) => {
 }
 
 const updateUser = async (req, res) => {  //bug with one token, the user can modify other's profile
+
+
+  console.log("inside udate user");
   const userId = req.auth.userId;
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: "error", message:  'Missing parameters' });
@@ -79,10 +91,12 @@ const updateUser = async (req, res) => {  //bug with one token, the user can mod
   bcrypt.hash(req.body.password, 10)
     .then(hash => {
       const user = {
-        firstName: req.body.firstName,
-        lastName: req.body.lastName,
-        email: req.body.email,
-        password: hash,
+        $set: {
+          firstName: req.body.firstName,
+          lastName: req.body.lastName,
+          email: req.body.email,
+          password: hash
+        }
       };
       User.updateOne(filter, user, options)
         .then(() => res.status(201).json({ message: 'User information updated successfully' }))

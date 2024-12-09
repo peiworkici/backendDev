@@ -16,7 +16,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(201);
         expect(response.body.message).to.be.equal("User created !");
@@ -31,7 +31,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal("User already exist");
@@ -48,7 +48,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: emailwrong,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal("Invalid email format. Please specify a valid email");
@@ -64,7 +64,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 password: password
-            })
+            });
 
         let response_noLName = await request(app)
             .post('/register/')
@@ -89,7 +89,7 @@ describe('POST /register/', function () {
                 lastName: lastName,
                 email: email,
                 //password: password
-            })
+            });
 
         expect(response_noFName.statusCode).to.be.equal(400);
         expect(response_noFName.body.message).to.be.equal("Missing parameters");
@@ -113,7 +113,7 @@ describe('POST /login/', function () {
             .send({
                 email: email,
                 password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(200);
     });
@@ -125,13 +125,13 @@ describe('POST /login/', function () {
             .send({
                 //email: email,
                 password: password
-            })
+            });
         let response1 = await request(app)
             .post('/login/')
             .send({
                 email: email,
                 //password: password
-            })
+            });
 
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.message).to.be.equal('Missing parameters: you must specified the email and password');
@@ -175,11 +175,13 @@ describe('Get /api/users/', function () {
             .post('/login/')
             .send({
                 email: "abcdef@pro.fr",
+                email: "abcdef@pro.fr",
                 password: "123456"
-            })
+            });
         token = response_login.body.token;
 
         let user = ({
+            email: "abcdef@pro.fr",
             email: "abcdef@pro.fr",
             firstName: "carmelle",
             lastName: "Belle"
@@ -319,8 +321,9 @@ describe('Delete /api/users/', function () {
             .post('/login/')
             .send({
                 email: "abcdef@pro.fr",
+                email: "abcdef@pro.fr",
                 password: "123456"
-            })
+            });
         token = response_login.body.token;
         let response_delete = await request(app)
             .delete('/api/users/')

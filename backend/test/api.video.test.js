@@ -1,173 +1,177 @@
-//import sinon from "sinon"
-import videoCtrl from '../src/controllers/video.js'
-import Video from "../src/models/video.js"
-import History from "../src/models/history.js";
-import {expect} from 'chai';
+import app from '../src/app.js';
+import request from 'supertest';
+import { expect } from 'chai';
 
-describe("Testing Videos", function(){
-    let req, res, sandbox,responseContent;
-    const mockedVideos = [
-      {
-          "id": "673fc4c839997f9f01cfacb1",
-          "name": "Jujutsu Kaisen",
-          "numOfView": 500
-      },
-      {
-          "id": "674567f113457244f960dfbc",
-          "name": "Intro proba",
-          "numOfView": 450
-      },
-      {
-          "id": "6745683a13457244f960dfbd",
-          "name": "Esperance conditionnelle",
-          "numOfView": 5000
-      },
-      {
-          "id": "674568a713457244f960dfbe",
-          "name": "Pointeurs",
-          "numOfView": 5476
-      },
-      {
-          "id": "6745690613457244f960dfbf",
-          "name": "Interface Java",
-          "numOfView": 2037
-      },
-      {
-          "id": "674569f113457244f960dfc0",
-          "name": "Referentiel non galiléen",
-          "numOfView": 3522
-      },
-      {
-          "id": "67456bf213457244f960dfc2",
-          "name": "Attack on Titan",
-          "numOfView": 36542
-      },
-      {
-          "id": "67456c5413457244f960dfc3",
-          "name": "Naruto Shippuden",
-          "numOfView": 395425
-      }
-  ];
 
-    const mockedHistory = [
-      {
-        "_id": "6740471e0257d4eada9b081b",
-        "userId": "673f06d7b9fb49c1db025a62",
-        "videoId": "673fc4c839997f9f01cfacb1",
-        "watchedAt": 1732265758299,
-        "__v": 0
-      },
-      {
-        "_id": "6740475cf1fa304bd8d0febe",
-        "userId": "673f06d7b9fb49c1db025a62",
-        "videoId": "673fc5207d17fc02989fb444",
-        "watchedAt": 1732265820435,
-        "__v": 0
-      },
-      {
-        "_id": "6740715a49d8a1ca13d81c42",
-        "userId": "673f06d7b9fb49c1db025a62",
-        "videoId": "673fc5207d17fc02989fb444",
-        "watchedAt": 1732276570492,
-        "__v": 0
-      }
-    ]
-     
-    
-    beforeEach(() => {
-        sandbox = sinon.createSandbox();
-        req = {};
-        res = {
-            json: sandbox.spy(),
-            status: sandbox.stub().returnsThis()
-        };
-      sandbox.stub(Video, 'find').resolves(mockedVideos);
-      sandbox.stub(Video, 'findById').resolves(mockedVideos);
-      sandbox.stub(Video, 'deleteOne').resolves(mockedVideos);
-      sandbox.stub(Video, 'updateOne').resolves(mockedVideos);
-      //sandbox.stub(History, 'save').resolves(mockedHistory);
+let token = null;
+let notUserToken = null;
+const invalidId = 'invalidId';
+const validVideoId = '673fc4c839997f9f01cfacb1',
+  notFoundVideoId = '673fc4c839997f9f01cfacb2';
+
+const contentTest = 'Good video';
+let commentIdTest = null;
+before(async () => {
+  let response = await request(app)
+    .post('/login/')
+    .send({
+      email: "abc@example.com",
+      password: "12345"
     });
-
-    afterEach(() =>{
-      sandbox.restore();
-    } )
-
-    it("Test getAllVideos", async function(){
-        
-
-        await videoCtrl.getallVideos(req, res);
-
-        responseContent = res.json.firstCall.args[0]; 
-        expect(responseContent.videos).to.have.lengthOf(8); 
-        expect(responseContent.videos[0].name).to.equal("Jujutsu Kaisen"); 
-    });
-
-    it("Test deleteVideo", async function(){
-      req = {
-        params : {
-          videoId : "673fc4c839997f9f01cfacb1" 
-        }
-      }
-      await videoCtrl.deleteVideo(req,res);
-      responseContent = res.json.firstCall.args[0];
-      expect(responseContent.message).to.be.equal("Video deleted successfully")
-      
-      req = {
-        params : ""
-      }
-      await videoCtrl.deleteVideo(req,res);
-      responseContent = res.json.secondCall.args[0];
-      expect(responseContent.error).to.be.equal("Missing parameters: You must provide a videoId")
-    })
-
-    it("Test getVideo", async function(){
-      req = {
-        params : ""
-      }
-      await videoCtrl.getVideo(req,res);
-      responseContent = res.json.firstCall.args[0];
-      expect(responseContent.error).to.be.equal("Missing parameters: You must provide a videoId")
-
-      //Manage History
-      //req = {
-      //  params : {
-      //    videoId : "673fc4c839997f9f01cfacb1" 
-      //  },
-      //  auth :{
-      //    userId : "something"
-      //  }
-//
-      //}
-//
-      //await videoCtrl.getVideo(req, res);
-      //responseContent = res.json.secondCall.args[0];
-      //console.log(responseContent)
-      //expect(responseContent.json).to.be.equal({
-      //  "id": "673fc4c839997f9f01cfacb1",
-      //  "name": "Jujutsu Kaisen",
-      //  "numOfView": 500
-      //})
-    } )
-
-    it("Test get views",async function(){
-     // req = {
-     //   params : ""
-     // }
-//
-     // await videoCtrl.getViews(req,res);
-     // responseContent = res.json.firstCall.args[0];
-     // expect(responseContent.error).to.be.equal("Missing parameters: You must provide a videoId")
-     // 
-     // req = {
-     //   params : {
-     //     videoId : "673fc4c839997f9f01cfacb1" 
-     //   }
-     // }
-//
-     // await videoCtrl.getViews(req,res);
-     // responseContent = res.json.secondCall.args[0];
-     // expect(responseContent.numOfView).to.be.equal(500)
-
-  
-    })
+  token = response.body.token;
 });
+
+before(async () => {
+  let response = await request(app)
+    .post('/login/')
+    .send({
+      email: "hello@exemple.com",
+      password: "12345"
+    });
+  notUserToken = response.body.token;
+});
+
+describe("GET /api/videos", function () {
+  it("Should return all videos of the database", async () => {
+    let response = await request(app)
+      .get(`/api/videos`)
+      .set('Authorization', 'Bearer ' + token)
+    expect(response.statusCode).to.be.equal(200);
+    expect(response.body.result).to.be.an('array');
+    expect(response.body.result[0]).to.deep.equal({
+      id: '673fc4c839997f9f01cfacb1',
+      name: 'Jujutsu Kaisen',
+      numOfView: 500
+    });
+  })
+})
+
+describe("GET /api/videos/:videoId/", function () {
+  it("Should retrieve a specific video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${validVideoId}`)
+      .set('Authorization', 'Bearer ' + token)
+
+    expect(response.body.video).to.deep.equal({
+      _id: '673fc4c839997f9f01cfacb1',
+      name: 'Jujutsu Kaisen',
+      description: 'Gojo le plus classe',
+      url: 'gojo.com',
+      __v: 0,
+      addedAt: '2024-11-22T11:58:37.374Z',
+      numOfDislike: 30,
+      numOfLike: 101,
+      numOfView: 500,
+      tags: ['6745650bdd2cafe9533fd265']
+    });
+  })
+
+  it("Shouldn't retrieve a video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${notFoundVideoId}`)
+      .set('Authorization', 'Bearer ' + token)
+
+    expect(response.statusCode).to.be.equal(404)
+  })
+})
+
+describe("GET /api/users/likes/videos/", function () {
+  it("Should retrieve all liked video by the user", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${validVideoId}`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': true })
+    expect(response.statusCode).to.be.equal(200)
+  })
+})
+
+describe("GET /api/videos/:videoId/like/", function () {
+  it("Should return the number of like for a specific video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${validVideoId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': true })
+
+    expect(response.body.numOfLike).to.be.equal(101)
+  })
+
+  it("Should return the number of dislike for a specific video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${validVideoId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false });
+    expect(response.body.numOfDislike).to.be.equal(30);
+  })
+})
+
+
+describe("GET /api/videos/:videoId/views/", function () {
+  it("Should return the number of like for a specific video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${validVideoId}/views/`)
+      .set('Authorization', 'Bearer ' + token);
+
+    expect(response.body.numOfView).to.be.equal(500);
+  });
+})
+
+describe("POST /api/videos/:videoId/like/", function () {
+  let newId = "674567f113457244f960dfbc"; // intro proba
+  it("Should increase the number of like for a specific video", async () => {
+    // Get video likes firstly
+    let response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': true });
+
+    let likes = response.body.numOfLike;
+    // Then likes two times
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': true });
+
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': true });
+
+    // Get likes again
+    response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': true });
+
+    expect(response.body.numOfLike).to.be.equal(likes + 2);
+
+  })
+
+  it("Should decrease the number of dislikes", async () => {
+
+    let response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false });
+
+    let disLikes = response.body.numOfDislike;
+
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': false })
+
+    await request(app)
+      .post(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': false })
+
+    // Get dislikes
+    response = await request(app)
+      .get(`/api/videos/${newId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ 'isLike': false })
+
+    expect(response.body.numOfDislike).to.be.equal(disLikes + 2)
+  })
+})
+

@@ -2,15 +2,11 @@ import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
 
-
 let token = null;
 let notUserToken = null;
-const invalidId = 'invalidId';
 const validVideoId = '673fc4c839997f9f01cfacb1',
   notFoundVideoId = '673fc4c839997f9f01cfacb2';
 
-const contentTest = 'Good video';
-let commentIdTest = null;
 before(async () => {
   let response = await request(app)
     .post('/login/')
@@ -44,6 +40,34 @@ describe("GET /api/videos", function () {
       numOfView: 500
     });
   })
+
+  it("Get videos by sorting by popularity", async function () {
+    let response = await request(app)
+      .get(`/api/videos`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ "sort": "popular" })
+      .query({ "tagName": "maths" })
+      .query({ "search": "Esperance" })
+
+    expect(response.body.result[0]).to.deep.equal({
+      id: '6745683a13457244f960dfbd',
+      name: 'Esperance conditionnelle',
+      numOfView: 5000
+    })
+  })
+
+  it("Get videos by sorting by recentness", async function () {
+    let response = await request(app)
+      .get(`/api/videos`)
+      .set('Authorization', 'Bearer ' + token)
+      .query({ "sort": "recent" })
+
+    expect(response.body.result[0]).to.deep.equal({
+      id: '674568a713457244f960dfbe',
+      name: 'Pointeurs',
+      numOfView: 5476
+    })
+  })
 })
 
 describe("GET /api/videos/:videoId/", function () {
@@ -52,6 +76,7 @@ describe("GET /api/videos/:videoId/", function () {
       .get(`/api/videos/${validVideoId}`)
       .set('Authorization', 'Bearer ' + token)
 
+    expect(response.statusCode).to.be.equal(200)
     expect(response.body.video).to.deep.equal({
       _id: '673fc4c839997f9f01cfacb1',
       name: 'Jujutsu Kaisen',
@@ -75,13 +100,28 @@ describe("GET /api/videos/:videoId/", function () {
   })
 })
 
+
 describe("GET /api/users/likes/videos/", function () {
   it("Should retrieve all liked video by the user", async () => {
     let response = await request(app)
-      .get(`/api/videos/${validVideoId}`)
+      .get(`/api/users/likes/videos/`)
       .set('Authorization', 'Bearer ' + token)
       .query({ 'isLike': true })
+
     expect(response.statusCode).to.be.equal(200)
+    expect(response.body.videos).to.be.an("array")
+
+  })
+
+  it("Should return an error due to missing parameter", async () => {
+    let response = await request(app)
+      .get(`/api/users/likes/videos/`)
+      .set('Authorization', 'Bearer ' + token)
+
+
+    expect(response.statusCode).to.be.equal(400)
+    expect(response.body.error).to.be.equal("Missing parameters: You must provide isLike in the query")
+
   })
 })
 
@@ -102,6 +142,14 @@ describe("GET /api/videos/:videoId/like/", function () {
       .query({ 'isLike': false });
     expect(response.body.numOfDislike).to.be.equal(30);
   })
+
+  it("Shoud not find a video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${notFoundVideoId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+
+    expect(response.body.error).to.be.equal("Video not found");
+  })
 })
 
 
@@ -113,6 +161,14 @@ describe("GET /api/videos/:videoId/views/", function () {
 
     expect(response.body.numOfView).to.be.equal(500);
   });
+
+  it("Shoud not find a video", async () => {
+    let response = await request(app)
+      .get(`/api/videos/${notFoundVideoId}/views/`)
+      .set('Authorization', 'Bearer ' + token)
+
+    expect(response.body.error).to.be.equal("Video not found");
+  })
 })
 
 describe("POST /api/videos/:videoId/like/", function () {
@@ -172,6 +228,15 @@ describe("POST /api/videos/:videoId/like/", function () {
       .query({ 'isLike': false })
 
     expect(response.body.numOfDislike).to.be.equal(disLikes + 2)
+  })
+
+  it("Shoud not find a video", async () => {
+    let response = await request(app)
+      .post(`/api/videos/${notFoundVideoId}/like/`)
+      .set('Authorization', 'Bearer ' + token)
+      .send({ 'isLike': true });
+
+    expect(response.body.error).to.be.equal("Video not found");
   })
 })
 

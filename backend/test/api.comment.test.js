@@ -30,7 +30,7 @@ before(async () => {
             email: "hello@exemple.com",
             password: "12345"
         });
-    notUserToken= response.body.token;
+    notUserToken = response.body.token;
 });
 
 describe('POST /api/videos/:videoId/comments/', function () {

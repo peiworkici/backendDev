@@ -3,28 +3,19 @@ import History from '../models/history.js'
 import Like from '../models/like.js'
 import Tag from '../models/tag.js'
 
-//get all videos
-const getallVideos = async (req, res) => {
-    //try {
-    //    let videos = await Video.find();
-    //    res.status(200).json({ videos });
-    //} catch (error) {
-    //    res.status(500).json({ error: "Failed to get the videos", error });
-    //}
-}
-
+const getallVideos = async (req, res) => {}
 
 const getVideos = async (req, res) => {
     try {
         let videos = await Video.find();
         if (req.query.sort) {
-            console.log("sort");
             if (req.query.sort === "popular") {
-                console.log("pop sort");
-
                 videos.sort((a, b) => b.numOfView - a.numOfView);
             } else if (req.query.sort === "recent") {
-                videos.sort((a, b) => b.createdAt - a.createdAt);
+                videos.sort((a, b) => {
+                    const diff = new Date(b.addedAt) - new Date(a.addedAt);
+                    return diff; // Utilisé pour trier
+                  });
             }
         }
         if (req.query.tagName) {
@@ -49,38 +40,10 @@ const getVideos = async (req, res) => {
         res.status(500).json({ error: "Failed to get the videos", error });
     }
 }
-const addVideo = (req, res, next) => {
-    if (!req.body.name || !req.body.description || !req.body.url) {
-        return res.status(400).json({ error: 'Missing parameters' });
-    }
-    const video = new Video({
-        name: req.body.name,
-        description: req.body.description,
-        numOfLike: req.body.numOfLike,
-        numOfDislike: req.body.numOfDislike,
-        numOfView: req.body.numOfView,
-        url: req.body.url,
-        addedAt: new Date(),
-        tags: req.body.tags || []
-    });
-    video.save()
-        .then(() => res.status(201).json({ message: "Video created" }))
-        .catch(error => res.status(400).json({ error }))
-}
+const addVideo = (req, res, next) => {}
 
 
-const deleteVideo = async (req, res) => {
-    try {
-        if (!req.params.videoId) {
-            return res.status(400).json({ error: "Missing parameters: You must provide a videoId" });
-        }
-        const videoId = req.params.videoId;
-        await Video.deleteOne({ _id: videoId });
-        res.status(200).json({ message: "Video deleted successfully" });
-    } catch (error) {
-        res.status(500).json({ error: "Failed to delete the video", error });
-    }
-}
+const deleteVideo = async (req, res) => {}
 
 
 const getVideo = async (req, res) => {

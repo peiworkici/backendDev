@@ -65,7 +65,7 @@ const addVideo = (req, res, next) => {
     });
     video.save()
         .then(() => res.status(201).json({ message: "Video created" }))
-        .catch(error => res.status(400).json({ error }))
+        .catch(error => res.status(500).json({ error }))
 }
 
 
@@ -78,7 +78,7 @@ const deleteVideo = async (req, res) => {
         await Video.deleteOne({ _id: videoId });
         res.status(200).json({ message: "Video deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: "Failed to delete the video", error });
+        res.status(500).json({ message: "Failed to delete the video", error: error });
     }
 }
 
@@ -105,12 +105,9 @@ const getVideo = async (req, res) => {
         await Video.updateOne({ _id: videoId }, { $inc: { viewed: 1 } });
         res.json({ video });
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the video", error });
+        res.status(500).json({ message: "Failed to get the video", error: error }); 
     }
-}
-
-const getTag = (req, res) => { }
-
+};
 
 const getLikedVideo = async (req, res) => {
     try {
@@ -124,11 +121,11 @@ const getLikedVideo = async (req, res) => {
             return {
                 id: like.videoId,
                 isLike: like.isLike
-            }
+            };
         });
         res.json({ videos: result });
     } catch (error) {
-        res.status(500).json({ error: "Failed to get the liked videos", error });
+        res.status(500).json({ message: "Failed to get the liked videos", error: error });
     }
 }
 
@@ -204,7 +201,6 @@ export default {
     addVideo,
     getVideos,
     getVideo,
-    getTag,
     getLikedVideo,
     getLike,
     getViews,

@@ -3,12 +3,15 @@ import mongoose from "mongoose";
 import cors from 'cors';
 import router from './routes/router.js';
 import auth from './middleware/auth.js';
+import dotenv from 'dotenv';
+dotenv.config();
+
 const app = express();
 
 // Autoriser tous les domaines (ou configurer un domaine spécifique)
 app.use(cors());
 
-const url = "mongodb+srv://kmadou019:BaxGOCZxq6hMXC5y@cluster0.pvcznuk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const url = `mongodb+srv://kmadou019:${process.env.MONGODB_PASSWORD}@cluster0.pvcznuk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 mongoose.connect(url,
     { useNewUrlParser: true,

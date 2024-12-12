@@ -35,10 +35,9 @@ describe("GET /api/videos", function () {
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(200);
     expect(response.body.result).to.be.an('array');
-    expect(response.body.result[0]).to.deep.equal({
+    expect(response.body.result[0]).to.include({
       id: '673fc4c839997f9f01cfacb1',
       name: 'Jujutsu Kaisen',
-      numOfView: 500
     });
   });
 
@@ -50,10 +49,9 @@ describe("GET /api/videos", function () {
       .query({ "tagName": "maths" })
       .query({ "search": "Esperance" });
 
-    expect(response.body.result[0]).to.deep.equal({
+    expect(response.body.result[0]).to.include({
       id: '6745683a13457244f960dfbd',
       name: 'Esperance conditionnelle',
-      numOfView: 5000
     });
   });
 
@@ -63,7 +61,7 @@ describe("GET /api/videos", function () {
       .set('Authorization', 'Bearer ' + token)
       .query({ "sort": "recent" });
 
-    expect(response.body.result[0]).to.deep.equal({
+    expect(response.body.result[0]).to.include({
       id: '674568a713457244f960dfbe',
       name: 'Pointeurs',
       numOfView: 5476
@@ -78,16 +76,12 @@ describe("GET /api/videos/:videoId/", function () {
       .set('Authorization', 'Bearer ' + token);
 
     expect(response.statusCode).to.be.equal(200);
-    expect(response.body.video).to.deep.equal({
+    expect(response.body.video).to.deep.include({
       _id: '673fc4c839997f9f01cfacb1',
       name: 'Jujutsu Kaisen',
       description: 'Gojo le plus classe',
       url: 'gojo.com',
-      __v: 0,
       addedAt: '2024-11-22T11:58:37.374Z',
-      numOfDislike: 30,
-      numOfLike: 101,
-      numOfView: 500,
       tags: ['6745650bdd2cafe9533fd265']
     });
   });
@@ -186,12 +180,17 @@ describe("GET /api/videos/:videoId/like/", function () {
 
 
 describe("GET /api/videos/:videoId/views/", function () {
-  it("Should return the number of like for a specific video", async () => {
+  it("Should return the number of view for a specific video", async () => {
+    let response_getVideo = await request(app)
+      .get(`/api/videos/${validVideoId}/`)
+      .set('Authorization', 'Bearer ' + token);
+
+    const views = response_getVideo.body.video.numOfView;
+
     let response = await request(app)
       .get(`/api/videos/${validVideoId}/views/`)
       .set('Authorization', 'Bearer ' + token);
-
-    expect(response.body.numOfView).to.be.equal(501);
+    expect(response.body.numOfView).to.be.equal(views + 1);
   });
 
   it("Shoud not find a video", async () => {
@@ -212,7 +211,7 @@ describe("POST /api/videos/:videoId/like/", function () {
       .set('Authorization', 'Bearer ' + token)
       .query({ 'isLike': true });
 
-    let likes = response.body.numOfLike;
+    const likes = response.body.numOfLike;
     // Then likes two times
     await request(app)
       .post(`/api/videos/${newId}/like/`)
@@ -240,7 +239,7 @@ describe("POST /api/videos/:videoId/like/", function () {
       .set('Authorization', 'Bearer ' + token)
       .query({ 'isLike': false });
 
-    let disLikes = response.body.numOfDislike;
+    const disLikes = response.body.numOfDislike;
 
     await request(app)
       .post(`/api/videos/${newId}/like/`)

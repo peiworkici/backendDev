@@ -74,8 +74,9 @@ const deleteComment = async (req, res) => {
         const comment = await Comment.findById(commentId);
         if (!comment) {
             return res.status(404).json({error: "Comment not found"});
-        }
-        if (userId !== comment.userId) {
+        } 
+        //check if the user is the creator of the comment comparing the userId in the token and the userId in the comment
+        if (userId !== comment.userId.toString()) {
             return res.status(403).json({error: "You are not allowed to delete this comment"});
         }
         await Comment.deleteOne({_id: commentId});

@@ -134,7 +134,6 @@ const addLike = async (req, res) => {
         const videoId = req.params.videoId;
         const isLike = req.body.isLike;
         const video = await Video.findById(videoId);
-
         if (!video) {
             return res.status(404).json({ error: "Video not found" });
         }
@@ -144,12 +143,12 @@ const addLike = async (req, res) => {
             isLike: isLike,
         });
         await newLike.save();
-        if (isLike === "true") {
+        if (isLike === true) {
             await Video.updateOne({ _id: videoId }, { $inc: { numOfLike: 1 } });
         } else {
             await Video.updateOne({ _id: videoId }, { $inc: { numOfDislike: 1 } });
         }
-        res.status(201).json({ message: "Like added successfully" });
+        res.status(201).json({ message: "Like/Dislike added successfully" });
     } catch (error) {
         res.status(500).json({ error: error, message: "Failed to add the like" });
     }

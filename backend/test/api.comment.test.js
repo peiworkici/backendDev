@@ -1,10 +1,9 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
-import { describe } from 'mocha';
 
-//before eacch test, we should have a token. 
-// so login first , get the token, then use it in the other tests
+// before eacch test, we should have a token. 
+// So we login first , get the token, then use it in the other tests
 let token = null;
 let notUserToken = null;
 const invalidId = 'invalidId';
@@ -74,6 +73,14 @@ describe('GET /api/videos/:videoId/comments/', function () {
         commentIdTest = comment.id;
     });
 
+    it('should return 400 because videoId not specified or is a space', async () => {
+        let response = await request(app)
+            .get(`/api/videos/ /comments/`)
+            .set('Authorization', 'Bearer ' + token);
+        expect(response.statusCode).to.be.equal(400);
+        expect(response.body.error).to.be.equal('Missing parameters: You must provide a videoId');
+    });
+
     it('should return 404 because video not found', async () => {
         let response = await request(app)
             .get(`/api/videos/${notFoundVideoId}/comments/`)
@@ -102,7 +109,6 @@ describe('GET /api/videos/:videoId/comments/', function () {
 
 describe('GET /api/comments/:commentId/', function () {
     let notFoundCommentId = '67497dd852b4bb239b193168';
-
     it('should correctly return a comment by id', async () => {
         let response = await request(app)
             .get(`/api/comments/${commentIdTest}/`)
@@ -111,6 +117,14 @@ describe('GET /api/comments/:commentId/', function () {
         expect(response.body.comment.content).to.be.equal(contentTest);
         expect(response.body.comment.videoId).to.be.equal(validVideoId);
         expect(response.body.comment).to.have.property('userId');
+    });
+
+    it('should return 400 because commentId not specified or is a space', async () => {
+        let response = await request(app)
+            .get('/api/comments/ /')
+            .set('Authorization', 'Bearer ' + token);
+        expect(response.statusCode).to.be.equal(400);
+        expect(response.body.error).to.be.equal('Missing parameters: You must provide a commentId');
     });
 
     it('should return 404 because comment not found', async () => {
@@ -129,7 +143,6 @@ describe('GET /api/comments/:commentId/', function () {
         expect(response.body.error.name).to.be.equal('CastError');
         expect(response.body.message).to.be.equal('Failed to get the comment');
     });
-
 });
 
 describe('DELETE /api/comments/:commentId/', function () {
@@ -139,6 +152,14 @@ describe('DELETE /api/comments/:commentId/', function () {
             .set('Authorization', 'Bearer ' + token);
         expect(response.statusCode).to.be.equal(200);
         expect(response.body.message).to.be.equal('Comment successfully deleted');
+    });
+
+    it('should return 400 because commentId not specified or is a space', async () => {
+        let response = await request(app)
+            .delete('/api/comments/ /')
+            .set('Authorization', 'Bearer ' + token);
+        expect(response.statusCode).to.be.equal(400);
+        expect(response.body.error).to.be.equal('Missing parameters: You must provide a commentId');
     });
 
     it('should return 404 because comment not found', async () => {

@@ -4,19 +4,9 @@ import User from '../models/User.js';
 
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
+};
 
-
-// const getAllUsers = async (req, res) => {
-//   try {
-//     const users = await User.find();
-//     res.json({ users });
-//   } catch (error) {
-//     res.status(500).json({ error: "Failed to get the users", error });
-//   }
-// };
-
-const signup = (req, res, next) => {
+const signup = (req, res) => {
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
     return res.status(400).json({ error: "error", message: 'Missing parameters' });
   }
@@ -33,9 +23,9 @@ const signup = (req, res, next) => {
       });
       user.save()
         .then(() => res.status(201).json({ message: 'User created !' }))
-        .catch(error => res.status(400).json({ error: "error", message: "User already exist" }));
+        .catch(error => res.status(400).json({ error: error, message: "User already exist" }));
     })
-    .catch(error => res.status(500).json({ error: "error", message: "Server problem" }));
+    .catch(error => res.status(500).json({ error: error, message: "Server problem" }));
 };
 
 const login = async (req, res) => {
@@ -53,40 +43,39 @@ const login = async (req, res) => {
       return;
     }
   }
-  res.status(401).json({ status: 'false', message: 'Wrong email/password' });
-
+  res.status(401).json({ message: 'Wrong email/password' });
 };
 
 const getUser = async (req, res) => {
   const userId = req.auth.userId;
-
   const user = await User.findById(userId);
   if (user) {
     return res.json({ user });
   } else {
-    return res.status(401).json({ error: "error", message: "Can't find user with this token" });
+    return res.status(500).json({ error: "error", message: "Failed to get the user with this token" });
   }
-}
+};
+
 const deleteUser = async (req, res) => {
   const userId = req.auth.userId;
   try {
     await User.deleteOne({ _id: userId });
     res.status(200).json({ message: 'User Deleted!' });
   } catch (error) {
-    res.status(401).json({ error: "error", message: "Can't find user with this token" });
+    res.status(500).json({ error: "error", message: "Failed to get the user with this token" });
   }
-}
+};
 
 const updateUser = async (req, res) => {  //bug with one token, the user can modify other's profile
 
-
-  console.log("inside udate user");
   const userId = req.auth.userId;
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
-    return res.status(400).json({ error: 'Missing parameters' });
+    return res.status(400).json({ error: "error", message:  'Missing parameters' });
+  }
+  if (!validateEmail(req.body.email)) {
+    return res.status(400).json({ error: 'error', message: 'Invalid email format. Please specify a valid email' });
   }
   const filter = { _id: userId };
-
   const options = { upsert: true };
   bcrypt.hash(req.body.password, 10)
     .then(hash => {
@@ -100,10 +89,10 @@ const updateUser = async (req, res) => {  //bug with one token, the user can mod
       };
       User.updateOne(filter, user, options)
         .then(() => res.status(201).json({ message: 'User information updated successfully' }))
-        .catch(error => res.status(400).json({ error }));
+        .catch(error => res.status(500).json({ error }));
     })
     .catch(error => res.status(500).json({ error }));
-}
+};
 
 
 export default { signup, login, getUser, updateUser, deleteUser };

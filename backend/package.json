@@ -7,7 +7,7 @@
   "scripts": {
     "test": "mocha --exit",
     "coverage": "c8 npm run test",
-    "report": "c8 --reporter=html npm run test ",
+    "report": "c8 --reporter=lcov npm run test ",
     "clean": "rm -r node_modules pnpm-lock.yaml",
     "start": "nodemon src/server.js"
   },

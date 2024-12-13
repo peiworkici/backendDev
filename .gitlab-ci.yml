@@ -38,13 +38,16 @@ sonarqube-check:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
-  script: 
-    - sonar-scanner
+
+  before_script:
+    # Les étapes suivantes permettent d'accepter le certificat du serveur de l'Ensimag
+    - wget https://ssl-tools.net/certificates/c2826e266d7405d34ef89762636ae4b36e86cb5e.pem -O /usr/local/share/ca-certificates/loupanov-ca.pem
+    - update-ca-certificates
+    - keytool -import -trustcacerts -file /usr/local/share/ca-certificates/loupanov-ca.pem  -alias sonarqube -keystore "$JAVA_HOME/lib/security/cacerts" -storepass changeit -noprompt
+  script:
+    - sonar-scanner -X # Lance l'analyse distante du projet
   allow_failure: true
   only:
-    - merge_requests
-    - master
-    - main 
-    - develop
-
+    - main
+  
 

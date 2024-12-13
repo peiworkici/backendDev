@@ -7,10 +7,6 @@ unit-test-job:   # This job runs in the test stage.
     - cd backend
     - npm install mocha c8
     - npm run coverage
-    - ls
   artifacts:
-    when: on_success
-    access: all
-    expire_in: 30 days
     paths:
       - coverage/

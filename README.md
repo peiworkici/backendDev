@@ -78,7 +78,7 @@ The table below details the different assignments, the platform to hand-in, and 
 
 # Coverage Badges
 
-![Statements](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/statements-badge.svg?job=unit-test-job)
-![Branches](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/branches-badge.svg?job=unit-test-job)
-![Functions](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/functions-badge.svg?job=unit-test-job)
-![Lines](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/lines-badge.svg?job=unit-test-job)
+![Statements](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/backend/coverage/statements-badge.svg?job=report-badge)
+![Branches](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/backend/coverage/branches-badge.svg?job=report-badge)
+![Functions](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/backend/coverage/functions-badge.svg?job=report-badge)
+![Lines](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/backend/coverage/lines-badge.svg?job=report-badge)

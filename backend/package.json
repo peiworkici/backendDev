@@ -11,7 +11,7 @@
     "clean": "rm -r node_modules pnpm-lock.yaml",
     "start": "nodemon src/server.js",
     "badge": "node generate-badge.js",
-    "report-json": "c8 --reporter=json-summary npm run test",
+    "report-json": "./node_modules/.bin/c8 --reporter=json-summary npm run test",
     "check-coverage": "./node_modules/.bin/c8 check-coverage --lines 90 --functions 90 --branches 90"
   },
   "keywords": [],

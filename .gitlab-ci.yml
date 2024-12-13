@@ -22,6 +22,9 @@ report-badge:
     - npm install c8
     - npm run report-json
     - npm run badge
+  artifacts:
+    paths:
+      - backend/coverage/
 
 sonarqube-check:
   stage: test

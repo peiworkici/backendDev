@@ -1,4 +1,5 @@
 stages:          # List of stages for jobs, and their order of execution
+<<<<<<< HEAD
   - build
   - test
   - deploy
@@ -8,12 +9,17 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
     - echo "Compiling the code..."
     - echo "Compile complete."
+=======
+  - test
+  - sonarqube-check
+>>>>>>> ci-cd
 
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     - cd backend
     - npm install mocha c8
+<<<<<<< HEAD
     - npm run test
   artifacts:
     when: on_success
@@ -35,3 +41,43 @@ deploy-job:      # This job runs in the deploy stage.
   script:
     - echo "Deploying application..."
     - echo "Application successfully deployed."
+=======
+    - npm run coverage
+    - npm run check-coverage
+  artifacts:
+    paths:
+      - backend/coverage/
+
+report-badge:
+  stage: test
+  dependencies:
+    - unit-test-job
+  script:
+    - cd backend
+    - npm install c8
+    - npm run report-json
+    - npm run badge
+
+sonarqube-check:
+  stage: test
+  image: 
+    name: sonarsource/sonar-scanner-cli:5.0
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script: 
+    - sonar-scanner
+  allow_failure: true
+  only:
+    - merge_requests
+    - master
+    - main 
+    - develop
+
+
+>>>>>>> ci-cd

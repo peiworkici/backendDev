@@ -1,11 +1,10 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
-//import { describe } from 'mocha';
 
 //before eacch test, we should have a token. so login first , get the token, then use it in the other tests
 let token = null;
-let invalidId = 'invalidId';
+const invalidId = 'invalidId';
 before(async () => {
     let response = await request(app)
         .post('/login/')
@@ -23,10 +22,8 @@ describe('GET /api/tags/', function () {
             .set('Authorization', 'Bearer ' + token);
         expect(response.statusCode).to.be.equal(200);
         expect(response.body.tags).to.be.an('array');
-        //expect(response.body.tags).to.be.length(6);
         expect(response.body.tags[0]).to.have.property('name');        
         expect(response.body.tags).to.deep.include({ _id: '6745650bdd2cafe9533fd265', name: 'divertissement' });
-
     });
     
     it('should return 401 because no token', async () => {
@@ -65,7 +62,7 @@ describe('GET /api/tags/:id/', function () {
         expect(response.body.error).to.be.equal('Tag not found');
     });
     
-    it('should return 400 because tag id not specified or is space', async () => {
+    it('should return 400 because tag id not specified or is a space', async () => {
         let response = await request(app)
             .get('/api/tags/ /')
             .set('Authorization', 'Bearer ' + token);
@@ -92,7 +89,6 @@ describe('GET /api/videos/:videoId/tags/', function () {
             .set('Authorization', 'Bearer ' + token);
         expect(response.statusCode).to.be.equal(200);
         expect(response.body.tags).to.be.an('array');
-        //expect(response.body.tags).to.be.length(1);
         expect(response.body.tags).to.include('divertissement');
     });
 

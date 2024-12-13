@@ -1,7 +1,18 @@
 
 # Dependency directories
-/node_modules
+node_modules/
 jspm_packages/
 
-/coverage
-node_modules*
+# Coverage directory 
+coverage
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional sonarqube cache
+.scannerwork
+
+node_modules

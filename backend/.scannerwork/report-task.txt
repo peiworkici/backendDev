@@ -1,0 +1,6 @@
+projectKey=NGS-project-group1
+serverUrl=https://sonarqube.ensimag.fr
+serverVersion=10.2.1.78527
+dashboardUrl=https://sonarqube.ensimag.fr/dashboard?id=NGS-project-group1
+ceTaskId=AZO8V9pYYLjcZqJ5aOTj
+ceTaskUrl=https://sonarqube.ensimag.fr/api/ce/task?id=AZO8V9pYYLjcZqJ5aOTj

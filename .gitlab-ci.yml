@@ -19,6 +19,7 @@ report-badge:
     - unit-test-job
   script:
     - cd backend
+    - npm install c8
     - npm run report-json
     - npm run badge
 

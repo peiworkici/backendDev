@@ -21,6 +21,7 @@ unit-test-job:   # This job runs in the test stage.
     - npm install mocha c8
 <<<<<<< HEAD
     - npm run test
+    - cd ..
   artifacts:
     when: on_success
     access: all

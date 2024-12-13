@@ -9,12 +9,16 @@
     "coverage": "c8 npm run test",
     "report": "c8 --reporter=lcov npm run test ",
     "clean": "rm -r node_modules pnpm-lock.yaml",
-    "start": "nodemon src/server.js"
+    "start": "nodemon src/server.js",
+    "badge": "node generate-badge.js",
+    "report-json": "c8 --reporter=json-summary npm run test",
+    "check-coverage": "./node_modules/.bin/c8 check-coverage --lines 90 --functions 90 --branches 90"
   },
   "keywords": [],
   "author": "Madou & Xinpei & Carmelle",
   "license": "ISC",
   "dependencies": {
+    "badge-maker": "^4.1.0",
     "bcrypt": "^5.1.1",
     "c8": "^10.1.2",
     "chai": "^5.1.2",

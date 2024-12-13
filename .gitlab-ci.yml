@@ -8,9 +8,18 @@ unit-test-job:   # This job runs in the test stage.
     - cd backend
     - npm install mocha c8
     - npm run coverage
+    - npm run check-coverage
   artifacts:
     paths:
       - backend/coverage/
+
+report-badge:
+  stage: test
+  dependencies:
+    - unit-test-job
+  script:
+    - npm run report-json
+    - npm run badge
 
 sonarqube-check:
   stage: test

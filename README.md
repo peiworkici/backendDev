@@ -74,3 +74,11 @@ The table below details the different assignments, the platform to hand-in, and 
 | Final implementation              | code                      | Gitlab                                             | Dec. 20 at 5pm |
 | User/Developer guides             | Markdown                  | Gitlab                                             | Dec. 20 at 5pm |
 | Implementation lowcode variant    | TBD                       | TBD                                                | (TBD)          |
+
+
+# Coverage Badges
+
+![Statements](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/statements-badge.svg?job=unit-test-job)
+![Branches](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/branches-badge.svg?job=unit-test-job)
+![Functions](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/functions-badge.svg?job=unit-test-job)
+![Lines](https://gricad-gitlab.univ-grenoble-alpes.fr/ngs/team_01/project/-/jobs/artifacts/main/raw/coverage/lines-badge.svg?job=unit-test-job)

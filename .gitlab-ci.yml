@@ -13,7 +13,7 @@ unit-test-job:   # This job runs in the test stage.
       - backend/coverage/
 
 sonarqube-check:
-  stage: sonarqube-check
+  stage: test
   image: 
     name: sonarsource/sonar-scanner-cli:5.0
     entrypoint: [""]

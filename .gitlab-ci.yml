@@ -8,12 +8,23 @@ unit-test-job:   # This job runs in the test stage.
     - cd backend
     - npm install mocha c8
     - npm run coverage
+    - npm run check-coverage
   artifacts:
     paths:
       - backend/coverage/
 
+report-badge:
+  stage: test
+  dependencies:
+    - unit-test-job
+  script:
+    - cd backend
+    - npm install c8
+    - npm run report-json
+    - npm run badge
+
 sonarqube-check:
-  stage: sonarqube-check
+  stage: test
   image: 
     name: sonarsource/sonar-scanner-cli:5.0
     entrypoint: [""]
@@ -30,7 +41,7 @@ sonarqube-check:
   only:
     - merge_requests
     - master
-    - main
+    - main 
     - develop
     - ci-cd
 

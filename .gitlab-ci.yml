@@ -18,6 +18,7 @@ report-badge:
   dependencies:
     - unit-test-job
   script:
+    - cd backend
     - npm run report-json
     - npm run badge
 

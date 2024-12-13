@@ -30,7 +30,7 @@ sonarqube-check:
   only:
     - merge_requests
     - master
-    - main
+    - main 
     - develop
 
 

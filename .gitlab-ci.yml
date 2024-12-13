@@ -32,5 +32,6 @@ sonarqube-check:
     - master
     - main
     - develop
+    - ci-cd
 
 

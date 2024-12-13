@@ -27,7 +27,7 @@ report-badge:
       - backend/coverage/
 
 sonarqube-check:
-  stage: test
+  stage: sonarqube-check
   image: 
     name: sonarsource/sonar-scanner-cli:5.0
     entrypoint: [""]

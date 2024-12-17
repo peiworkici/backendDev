@@ -15,8 +15,7 @@ unit-test-job:   # This job runs in the test stage.
 
 report-badge:
   stage: test
-  dependencies:
-    - unit-test-job
+  needs: [unit-test-job]
   script:
     - cd backend
     - npm install c8

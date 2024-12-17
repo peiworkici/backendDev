@@ -24,7 +24,6 @@ report-badge:
 
 sonarqube-check:
   stage: sonarqube-check
-  needs: [unit-test-job]
   image: 
     name: sonarsource/sonar-scanner-cli:5.0
     entrypoint: [""]

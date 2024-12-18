@@ -4,7 +4,8 @@ This file explains the users how to use our API.
 
 # API provided
 ## User
-+ POST      /register/                          Register a new user. \
++ POST      /register/                          Register a new user.   
+
 To use other APIs, the first step is to register yourself. You will be asked to send the Post request together with your firstname, lastname, email, password information.
 ``` json
 {
@@ -14,10 +15,12 @@ To use other APIs, the first step is to register yourself. You will be asked to 
   "password": "string"
 }
 ```
-If you see **201 User add successfully**, it means you register yourself successfully.
-If you see **400 Error originating from the client side**, it means your registration failed, the possible reasons are: wrong email format; missing parameters; already exist user with this email address. (Your email address is your identifier.) \
+If you see **201 User add successfully**, it means you register yourself successfully.  
 
-+ POST      /login/                             User login, returns a token used for futher request upon successful login. \
+If you see **400 Error originating from the client side**, it means your registration failed, the possible reasons are: wrong email format; missing parameters; already exist user with this email address. (Your email address is your identifier.)   
+
++ POST      /login/                             User login, returns a token used for futher request upon successful login.   
+
 After successful register, you should login with the email address and the password you used for register.
 ``` json
 {

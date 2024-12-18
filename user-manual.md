@@ -15,10 +15,8 @@ To use other APIs, the first step is to register yourself. You will be asked to 
   "password": "string"
 }
 ```
-If you see **201 User add successfully**, it means you register yourself successfully.  
-
-If you see **400 Error originating from the client side**, it means your registration failed, the possible reasons are: wrong email format; missing parameters; already exist user with this email address. (Your email address is your identifier.)   
-
+If you see **201 User add successfully**, it means you register yourself successfully.\
+If you see **400 Error originating from the client side**, it means your registration failed, the possible reasons are: wrong email format; missing parameters; already exist user with this email address. (Your email address is your identifier.)\
 + POST      /login/                             User login, returns a token used for futher request upon successful login.   
 
 After successful register, you should login with the email address and the password you used for register.
@@ -30,7 +28,7 @@ After successful register, you should login with the email address and the passw
 ```
 If you see **200 User logged successfully**, it means you login successfully, and you also should be able to get the response contains your token, which you will use to authenticate yourself when using other APIs needed identify yourself. \
 If you see **400 Missing parameters: you must specified the email and password**, it means parameters are missing.\
-If you see **401 Wrong email/password**, it means you entered wrong email/password.\
+If you see **401 Wrong email/password**, it means you entered wrong email/password.
 
 + GET       /api/users/                         Retrieve a user's profile .\
 With the token generated after login, you will be able to get your own profile.

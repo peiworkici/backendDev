@@ -200,15 +200,15 @@ paths:
                     description: user's lastname
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side
+ #       '400':
+ #         description: Error originating from the client side
       parameters: []
     put:
       tags: [User]
       summary: Update a user's profile.
       responses:
-        '200':
-          description: User's informations successfully updated
+        '201':
+          description: User information updated successfully!
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -225,11 +225,11 @@ paths:
       summary: When a user decide to delete his account.
       responses:
         '200':
-          description: account deleted successfully
+          description: User Deleted!
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side
+#        '400':
+#          description: Error originating from the client side
                 
       parameters: []
   /register/:
@@ -265,7 +265,9 @@ paths:
                     type: string
                     description: the user's token that they must use to authenticate, valid for 24 hours. 
         '400':
-          description: Error originating from the client side
+          description: Missing parameters, you must specified the email and password
+        '401':
+          description: Wrong email/password
       requestBody:
         description: User logging information
         content:

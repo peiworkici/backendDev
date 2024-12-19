@@ -4,7 +4,7 @@ import Comment from '../models/comment.js';
 const createComment = async (req, res) => {
     try {
         if (!req.body.content || !req.params.videoId) {
-            return res.status(400).json({error: "Missing parameters: You must provide a content of the comment and the videoId"});
+            return res.status(400).json({error: 'Missing parameters: You must provide a content of the comment and the videoId'});
         }
         const videoId = req.params.videoId;
         const userId = req.auth.userId;

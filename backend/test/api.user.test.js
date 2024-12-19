@@ -1,7 +1,7 @@
+/* eslint-disable no-undef */
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
-import { describe, it } from 'mocha';
 
 const firstName = 'carmelle';
 const lastName = 'Belle';

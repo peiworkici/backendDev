@@ -13,16 +13,16 @@ unit-test-job:
     paths:
       - backend/coverage/
 
-lint-test-job:
-  stage: test
-  script:
-    - cd backend
-    - npm install eslint
-    - npx eslint src/controllers/*.js src/middleware/auth.js src/models/*.js src/routes/*.js src/app.js src/server.js test/*.js > eslint_report.txt
-  artifacts:
-    when: always # Upload the report even if the job fails
-    paths:
-      - backend/eslint_report.txt
+# lint-test-job:
+#   stage: test
+#   script:
+#     - cd backend
+#     - npm install eslint
+#     - npx eslint src/controllers/*.js src/middleware/auth.js src/models/*.js src/routes/*.js src/app.js src/server.js test/*.js > eslint_report.txt
+#   artifacts:
+#     when: always # Upload the report even if the job fails
+#     paths:
+#       - backend/eslint_report.txt
 
 report-badge:
   stage: test

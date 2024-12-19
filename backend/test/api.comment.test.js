@@ -1,7 +1,7 @@
-/* eslint-disable no-undef */
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
+import { describe, it, before } from 'mocha';
 
 // before eacch test, we should have a token. 
 // So we login first , get the token, then use it in the other tests

@@ -6,35 +6,35 @@ const getTags = async (req, res) => {
         const tags = await Tag.find();
         res.json({ tags: tags });
     } catch (error) {
-        res.status(500).json({ error: error, message: "Failed to get the tags" });
+        res.status(500).json({ error: error, message: 'Failed to get the tags' });
     }
 };
 
 const getTag = async (req, res) => {
     try {
-        if (!req.params.tagId || req.params.tagId.trim() === "") {
-            return res.status(400).json({error: "Missing parameters: You must provide a tagId"});
+        if (!req.params.tagId || req.params.tagId.trim() === '') {
+            return res.status(400).json({error: 'Missing parameters: You must provide a tagId'});
         }
         const tagId = req.params.tagId;
         const tag = await Tag.findById(tagId);
         if (!tag) {
-            return res.status(404).json( {error: "Tag not found"});
+            return res.status(404).json( {error: 'Tag not found'});
         }
         res.json({tag});
     } catch (error) {
-        res.status(500).json({ error: error, message: "Failed to get the tag" });
+        res.status(500).json({ error: error, message: 'Failed to get the tag' });
     }
 };
 
 const getVideoTags = async (req, res) => {
     try {
-        if (!req.params.videoId || req.params.videoId.trim() === "") {
-            return res.status(400).json({error: "Missing parameters: You must provide a videoId"});
+        if (!req.params.videoId || req.params.videoId.trim() === '') {
+            return res.status(400).json({error: 'Missing parameters: You must provide a videoId'});
         }
         const videoId = req.params.videoId;
         const video = await Video.findById(videoId);
         if (!video) {
-            return res.status(404).json({error: "Video not found"});
+            return res.status(404).json({error: 'Video not found'});
         }
         const result = [];
         for (const tagId of video.tags) {
@@ -43,7 +43,7 @@ const getVideoTags = async (req, res) => {
         };
         res.json({ tags: result });
     } catch (error) {
-        res.status(500).json({ error: error, message: "Failed to get the video tags" });
+        res.status(500).json({ error: error, message: 'Failed to get the video tags' });
     }
 };
 export default { getTags, getVideoTags, getTag};

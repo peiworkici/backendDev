@@ -1,11 +1,12 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
+import { describe, it } from 'mocha';
 
-const firstName = "carmelle";
-const lastName = "Belle";
-const email = "abcdef@pro.fr";
-const password = "123456";
+const firstName = 'carmelle';
+const lastName = 'Belle';
+const email = 'abcdef@pro.fr';
+const password = '123456';
 
 describe('POST /register/', function () {
     it('should correctly register a new user.', async () => {
@@ -18,7 +19,7 @@ describe('POST /register/', function () {
                 password: password
             });
         expect(response.statusCode).to.be.equal(201);
-        expect(response.body.message).to.be.equal("User created !");
+        expect(response.body.message).to.be.equal('User created !');
     });
 
     it('should not correctly register a new user, because the email is already exsiting.', async () => {
@@ -31,11 +32,11 @@ describe('POST /register/', function () {
                 password: password
             });
         expect(response.statusCode).to.be.equal(400);
-        expect(response.body.message).to.be.equal("User already exist");
+        expect(response.body.message).to.be.equal('User already exist');
     });
 
     it('should not correctly register a new user, because the email is in wrong format.', async () => {
-        const emailwrong = "abcde@@@@pro.fr";
+        const emailwrong = 'abcde@@@@pro.fr';
         let response = await request(app)
             .post('/register/')
             .send({
@@ -45,7 +46,7 @@ describe('POST /register/', function () {
                 password: password
             });
         expect(response.statusCode).to.be.equal(400);
-        expect(response.body.message).to.be.equal("Invalid email format. Please specify a valid email");
+        expect(response.body.message).to.be.equal('Invalid email format. Please specify a valid email');
     });
 
     it('should not correctly register a new user, because the request is missing parameter.', async () => {
@@ -82,13 +83,13 @@ describe('POST /register/', function () {
                 // password: password
             });
         expect(response_noFName.statusCode).to.be.equal(400);
-        expect(response_noFName.body.message).to.be.equal("Missing parameters");
+        expect(response_noFName.body.message).to.be.equal('Missing parameters');
         expect(response_noLName.statusCode).to.be.equal(400);
-        expect(response_noLName.body.message).to.be.equal("Missing parameters");
+        expect(response_noLName.body.message).to.be.equal('Missing parameters');
         expect(response_noEmail.statusCode).to.be.equal(400);
-        expect(response_noEmail.body.message).to.be.equal("Missing parameters");
+        expect(response_noEmail.body.message).to.be.equal('Missing parameters');
         expect(response_noPassword.statusCode).to.be.equal(400);
-        expect(response_noPassword.body.message).to.be.equal("Missing parameters");
+        expect(response_noPassword.body.message).to.be.equal('Missing parameters');
     });
 
   /*500*/
@@ -127,8 +128,8 @@ describe('POST /login/', function () {
     });
 
     it('should not correctly login user, due to wrong password/email.', async () => {
-        const passwordbad = "12345689101112";
-        const emailbad = "abcdefghij@pro.fr";
+        const passwordbad = '12345689101112';
+        const emailbad = 'abcdefghij@pro.fr';
         let response_badPassword = await request(app)
             .post('/login/')
             .send({
@@ -155,15 +156,15 @@ describe('Get /api/users/', function () {
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcdef@pro.fr",
-                password: "123456"
+                email: 'abcdef@pro.fr',
+                password: '123456'
             });
         token = response_login.body.token;
 
         let user = ({
-            email: "abcdef@pro.fr",
-            firstName: "carmelle",
-            lastName: "Belle"
+            email: 'abcdef@pro.fr',
+            firstName: 'carmelle',
+            lastName: 'Belle'
         });
         let response_get = await request(app)
             .get('/api/users/')
@@ -172,7 +173,7 @@ describe('Get /api/users/', function () {
         expect(response_get.body.user).to.include(user);
     });
     it("should not correctly retrieve a user's profile, due to wrong format of the token ", async () => {
-        let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsIm";
+        let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsIm';
         let response_get = await request(app)
             .get('/api/users/')
             .set('Authorization', 'Bearer ' + token);
@@ -181,7 +182,7 @@ describe('Get /api/users/', function () {
     });
 
     it("should not correctly retrieve a user's profile, due to invalid token ", async () => {
-        let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsImV4cCI6MTczMzQ5MjA0Nn0.JjSYhKwRZZNt9EW_p1ureJOZFAZaWRZ1X4WeaB2w49Q";
+        let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsImV4cCI6MTczMzQ5MjA0Nn0.JjSYhKwRZZNt9EW_p1ureJOZFAZaWRZ1X4WeaB2w49Q';
         let response_get = await request(app)
             .get('/api/users/')
             .set('Authorization', 'Bearer ' + token);
@@ -193,13 +194,13 @@ describe('Get /api/users/', function () {
 describe('Put /api/users/', function () {
     it("should correctly update a user's profile. ", async () => {
         let token = null;
-        const firstName_new = "carmelleee";
-        const lastName_new = "Belleee";
+        const firstName_new = 'carmelleee';
+        const lastName_new = 'Belleee';
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcdef@pro.fr",
-                password: "123456"
+                email: 'abcdef@pro.fr',
+                password: '123456'
             });
         token = response_login.body.token;
 
@@ -218,14 +219,14 @@ describe('Put /api/users/', function () {
 
     it("should not correctly update a user's profile, due to missing parameter ", async () => {
         let token = null;
-        const firstName_new = "carmelleee";
-        const lastName_new = "Belleee";
+        const firstName_new = 'carmelleee';
+        const lastName_new = 'Belleee';
 
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcdef@pro.fr",
-                password: "123456"
+                email: 'abcdef@pro.fr',
+                password: '123456'
             });
         token = response_login.body.token;
         let response_update_noFName = await request(app)
@@ -275,8 +276,8 @@ describe('Put /api/users/', function () {
     });
 
     it("should not correctly update a user's profile, due to user not exist ", async () => {   
-        const firstName_new = "carmelleee";
-        const lastName_new = "Belleee";
+        const firstName_new = 'carmelleee';
+        const lastName_new = 'Belleee';
         let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzUyMThhZjkyYWUyNjMxMDM5ZDVjNmIiLCJpYXQiOjE3MzM3MDIwNzgsImV4cCI6MTczMzc4ODQ3OH0.GDYIXNVQwn8-hsp4-CE-OBomNkC0Cov7LDdiX1MFKUa';
 
         let response_update = await request(app)
@@ -289,7 +290,7 @@ describe('Put /api/users/', function () {
                 password: password
             });
         expect(response_update.statusCode).to.be.equal(401);
-        expect(response_update.body.error).to.be.equal("invalid signature");
+        expect(response_update.body.error).to.be.equal('invalid signature');
     });
  /*500*/
 });
@@ -300,8 +301,8 @@ describe('Delete /api/users/', function () {
         let response_login = await request(app)
             .post('/login/')
             .send({
-                email: "abcdef@pro.fr",
-                password: "123456"
+                email: 'abcdef@pro.fr',
+                password: '123456'
             });
         token = response_login.body.token;
         let response_delete = await request(app)
@@ -312,7 +313,7 @@ describe('Delete /api/users/', function () {
     });
 
     it("should not correctly delete a user's profile, due to not validate token ", async () => {
-        let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9*eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsImV4cCI6MTczMzQ5MjA0Nn0.JjSYhKwRZZNt9EW_p1ureJOZFAZaWRZ1X4WeaB2w48Q";
+        let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9*eyJ1c2VySWQiOiI2NzQ4ZmEyYTZlY2RiYjdhNzQ3NTE4MGYiLCJpYXQiOjE3MzM0MDU2NDYsImV4cCI6MTczMzQ5MjA0Nn0.JjSYhKwRZZNt9EW_p1ureJOZFAZaWRZ1X4WeaB2w48Q';
         let response_delete = await request(app)
             .delete('/api/users/')
             .set('Authorization', 'Bearer ' + token);
@@ -321,7 +322,7 @@ describe('Delete /api/users/', function () {
     });
 
     it("should not correctly delete a user's profile, due to user not exist ", async () => {
-        let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzU2Mjk2YzFlMmYyYTk0NGY3YTFiNjciLCJpYXQiOjE3MzM3MDM0NjYsImV4cCI6MTczMzc4OTg2Nn0.9lK5gbLkgySu_CIdHRews4n_oxayt7AdvQlRFqvXMk0";
+        let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NzU2Mjk2YzFlMmYyYTk0NGY3YTFiNjciLCJpYXQiOjE3MzM3MDM0NjYsImV4cCI6MTczMzc4OTg2Nn0.9lK5gbLkgySu_CIdHRews4n_oxayt7AdvQlRFqvXMk0';
         let response_delete = await request(app)
             .delete('/api/users/')
             .set('Authorization', 'Bearer ' + token);

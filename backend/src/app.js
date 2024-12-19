@@ -1,5 +1,5 @@
 import express from 'express';
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 import cors from 'cors';
 import router from './routes/router.js';
 import auth from './middleware/auth.js';
@@ -21,14 +21,14 @@ mongoose.connect(url,
 app.use(express.json());
 
 app.use((req,res,next)=>{
-    res.header("Access-Control-Allow-Origin", "*");
-    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, authorization");
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, authorization');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
     next();
 });
 app.use('/api/', auth.verifyToken);
 
 //app.use('/api', auth.verifyToken)
-app.use("/", router);
+app.use('/', router);
 
 export default app;

@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+import User from '../models/user.js';
 
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -8,7 +8,7 @@ function validateEmail(email) {
 
 const signup = (req, res) => {
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
-    return res.status(400).json({ error: "error", message: 'Missing parameters' });
+    return res.status(400).json({ error: 'error', message: 'Missing parameters' });
   }
   if (!validateEmail(req.body.email)) {
     return res.status(400).json({ error: 'error', message: 'Invalid email format. Please specify a valid email' });
@@ -23,15 +23,15 @@ const signup = (req, res) => {
       });
       user.save()
         .then(() => res.status(201).json({ message: 'User created !' }))
-        .catch(error => res.status(400).json({ error: error, message: "User already exist" }));
+        .catch(error => res.status(400).json({ error: error, message: 'User already exist' }));
     })
-    .catch(error => res.status(500).json({ error: error, message: "Server problem" }));
+    .catch(error => res.status(500).json({ error: error, message: 'Server problem' }));
 };
 
 const login = async (req, res) => {
 
   if (!req.body.email || !req.body.password) {
-    return res.status(400).json({ error: "error", message: 'Missing parameters: you must specified the email and password' });
+    return res.status(400).json({ error: 'error', message: 'Missing parameters: you must specified the email and password' });
   }
   const { email, password } = req.body;
   const user = await User.findOne({ email });
@@ -52,7 +52,7 @@ const getUser = async (req, res) => {
   if (user) {
     return res.json({ user });
   } else {
-    return res.status(500).json({ error: "error", message: "Failed to get the user with this token" });
+    return res.status(500).json({ error: 'error', message: 'Failed to get the user with this token' });
   }
 };
 
@@ -62,7 +62,7 @@ const deleteUser = async (req, res) => {
     await User.deleteOne({ _id: userId });
     res.status(200).json({ message: 'User Deleted!' });
   } catch (error) {
-    res.status(500).json({ error: "error", message: "Failed to get the user with this token" });
+    res.status(500).json({ error: error, message: 'Failed to get the user with this token' });
   }
 };
 
@@ -70,7 +70,7 @@ const updateUser = async (req, res) => {  //bug with one token, the user can mod
 
   const userId = req.auth.userId;
   if (!req.body.email || !req.body.password || !req.body.firstName || !req.body.lastName) {
-    return res.status(400).json({ error: "error", message:  'Missing parameters' });
+    return res.status(400).json({ error: 'error', message:  'Missing parameters' });
   }
   if (!validateEmail(req.body.email)) {
     return res.status(400).json({ error: 'error', message: 'Invalid email format. Please specify a valid email' });

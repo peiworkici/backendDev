@@ -63,29 +63,63 @@ With the token generated after login, you will be able to update your own profil
 **400	Error originating from the client side**, make sure don't miss any parameter and use correct email format.<br>
 **401	Access token is missing or invalid**, it means you are using the wrong token or it is invalid.<br>
 + DELETE    /api/users/                         When a user decide to delete his account.<br>
+With the token generated after login, you will be able to delete your own profile. 
 **200	User Deleted!**,your account is deleted.<br>
 **401	Access token is missing or invalid**, it means you are using the wrong token or it is invalid.<br>
 	
-
 ### Video
-+ GET       /api/videos/                        Retrieve a list of all videos id, with optional query parameters for filtering
-+ GET       /api/videos/{videoId}/              Retrieve detailed information about a specific video, including description and comments.
-+ GET       /api/videos/{tagName}/              Filter videos by specific tag.
-+ GET       /api/users/likes/videos/            Get the liked or disliked videos Id by one specific user.
-+ GET       /api/videos/{videoId}/like/         Get the number of likes or dislikes of a specific video.
-+ POST      /api/videos/{videoId}/like/         Create a new like or dislike node.
-+ GET       /api/videos/{videoId}/views/        Get the number of views of a specific video.
++ GET       /api/videos/                        Retrieve a list of all videos id,  with optional query parameters for filtering. <br>
+With the token generated after login, you will be able to get the list of all video ids.<br>
+searching parameter(all of them are not mandatory):
+search(string): The keyword when researching for videos (for instance search with a specific name, description, etc.)<br>
+tagName(string): The tag when researching for videos (for instance search with a tag "mathematics")<br>
+sort(string): The sorting order (for instance, sort by the most popular)<br>
+offset(integer32): Number of elements to skip before starting to collect the result.<br>
+limit(integer32): Max number of element to return.<br>
+
+**200	All videos id were successfully retrieved** , should be able to see the video id and name.<br>
+``` json
+[
+  {
+    "id": "string",
+    "name": "string"
+  }
+]
+```
+**401	Access token is missing or invalid**, invalid or wrong token.
+
++ GET       /api/videos/{videoId}/              Retrieve detailed information about a specific video, including description and comments. <br>
+Parameter:
+videoId(string): The unique Id of a video. Default value : 42 <br>
+**200	The video specified was correctly retrieved**
+``` json
+{
+  "name": "string",
+  "description": "string",
+  "url": "string",
+  "addedAt": "string"
+}
+```
+**400	Error originating from the client side**
+**401	Access token is missing or invalid**
+**404	Video not found**
+
++ GET       /api/videos/{tagName}/              Filter videos by specific tag. <br>
++ GET       /api/users/likes/videos/            Get the liked or disliked videos Id by one specific user. <br>
++ GET       /api/videos/{videoId}/like/         Get the number of likes or dislikes of a specific video. <br>
++ POST      /api/videos/{videoId}/like/         Create a new like or dislike node. <br>
++ GET       /api/videos/{videoId}/views/        Get the number of views of a specific video. <br>
 
 ### Tag
-+ GET       /api/tags/                          Retrieve a list of all tags, which can be used for filtering videos.
-+ GET       /api/tags/{tagId}/                  Retrieve detailed information about a specific tag.
-+ GET       /api/videos/{videoId}/tags/         Get all the name of the tags associated to a specific video.
++ GET       /api/tags/                          Retrieve a list of all tags, which can be used for filtering videos. <br>
++ GET       /api/tags/{tagId}/                  Retrieve detailed information about a specific tag. <br>
++ GET       /api/videos/{videoId}/tags/         Get all the name of the tags associated to a specific video. <br>
 
 ### Comment
-+ POST      /api/videos/{videoId}/comments/     Add a comment to a specific video (token required).
-+ GET       /api/videos/{videoId}/comments/     Get all the comments about a specific video.
-+ GET       /api/comments/{commentId}/          Get information about specific comment.
-+ DELETE    /api/comments/{commentId}/          Delete a specific comment.
++ POST      /api/videos/{videoId}/comments/     Add a comment to a specific video (token required). <br>
++ GET       /api/videos/{videoId}/comments/     Get all the comments about a specific video. <br>
++ GET       /api/comments/{commentId}/          Get information about specific comment. <br>
++ DELETE    /api/comments/{commentId}/          Delete a specific comment.<br>
  
 ### History
-+ GET       /api/users/history/                 Get the history of videos of the user authentified by the token bearer.
++ GET       /api/users/history/                 Get the history of videos of the user authentified by the token bearer.<br>

@@ -32,7 +32,7 @@ On the same level is the openapi folder, which contains the OpenAPI specificatio
 
 ### Formating : 
 - We use ES Modules 
-- ESLint is configured with basics rules including: 
+- **ESLint** is configured with basics rules including: 
   + Always use semicolons
   + Use single quotes for string, except when escaping characters
   + Awlways define variables before using them.
@@ -61,7 +61,7 @@ As of now, we have implemented 20 features, but a lot has to be done for improve
   + Refine the definitions of our endpoints
   + Add **Transactions** for certain database operations:
   Transactions should be implemented to handle parallel executions, such as during user registration or when retrieving videos. Specifically, for the retrieve video operation, we currently update the user's history by adding the viewed video. Our system is designed to maintain a history of the 20 most recently viewed videos by removing the oldest entry whenever a new one is added. However, this process can fail under parallel execution scenarios if multiple requests occur simultaneously.
-  + Enhance our case test with mocking when testing data retrieval, for it to not depends on the actual database. We had started implementing that but beacuse of time, we did not continue. This will also help to test scenarios like internal server errors or unauthorized access by simulating fake data, and cover uncovered code sections.
+  + Enhance our case test with **mocking** when testing data retrieval, for it to not depends on the actual database. We had started implementing that but beacuse of time, we did not continue. This will also help to test scenarios like internal server errors or unauthorized access by simulating fake data, and cover uncovered code sections.
   + Deploy the API.
 
 - New features
@@ -86,14 +86,14 @@ npm start
 To test the API, you can use PostMan or Swagger Editor:
 + Open the Swagger editor: https://editor-next.swagger.io/
 + Copy the OpenAPI specification available in openapi/spec.yaml into the left section of the editor.
-+ Test the HTTP request in the right section.
++ Test the HTTP requests in the right section.
 
 Note: To access the core feautures, you need a token:
 + First register a new user and login to have your token; add the token in the **"Autorize"** part (green button in the top-right corner). Without a token, other features will not be accessible.
 + Alternatively, use this generic user to login:
 ```json 
-{ "email": "abc@aaa.com",
-  "password": "aaa"
+{ "email": "abc@example.com",
+  "password": "12345"
 }
 ```
 

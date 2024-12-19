@@ -1,6 +1,7 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
+import { describe, it, before } from 'mocha';
 
 //before eacch test, we should have a token. so login first , get the token, then use it in the other tests
 let token = null;
@@ -9,8 +10,8 @@ before(async () => {
     let response = await request(app)
         .post('/login/')
         .send({
-            email: "abc@example.com",
-            password: "12345"
+            email: 'abc@example.com',
+            password: '12345'
         });
     token = response.body.token;
 });
@@ -94,7 +95,7 @@ describe('GET /api/videos/:videoId/tags/', function () {
 
     it('should return not correctly return tags of a video because video Id not specified or is space', async () => {
         let response = await request(app)
-            .get(`/api/videos/ /tags/`)
+            .get('/api/videos/ /tags/')
             .set('Authorization', 'Bearer ' + token);
         expect(response.statusCode).to.be.equal(400);
         expect(response.body.error).to.be.equal('Missing parameters: You must provide a videoId');

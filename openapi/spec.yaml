@@ -200,15 +200,15 @@ paths:
                     description: user's lastname
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side
+ #       '400':
+ #         description: Error originating from the client side
       parameters: []
     put:
       tags: [User]
       summary: Update a user's profile.
       responses:
-        '200':
-          description: User's informations successfully updated
+        '201':
+          description: User information updated successfully!
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '400':
@@ -225,11 +225,11 @@ paths:
       summary: When a user decide to delete his account.
       responses:
         '200':
-          description: account deleted successfully
+          description: User Deleted!
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side
+#        '400':
+#          description: Error originating from the client side
                 
       parameters: []
   /register/:
@@ -265,7 +265,9 @@ paths:
                     type: string
                     description: the user's token that they must use to authenticate, valid for 24 hours. 
         '400':
-          description: Error originating from the client side
+          description: Missing parameters, you must specified the email and password
+        '401':
+          description: Wrong email/password
       requestBody:
         description: User logging information
         content:
@@ -302,8 +304,10 @@ paths:
                       description: video name
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side      
+          description: Invalid or wrong token
+ #       '400':
+ #        description: Error originating from the client side  
+
       parameters:
         - $ref: "#/components/parameters/search"
         - $ref: "#/components/parameters/tagName"
@@ -323,8 +327,11 @@ paths:
                 $ref : "#/components/schemas/Video"
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+          description: Invalid or wrong token
         '400':
           description: Error originating from the client side
+        '404':
+          description: Video not found
       parameters:
         - $ref: "#/components/parameters/videoId"
   /api/tags/:
@@ -349,8 +356,8 @@ paths:
                       description: tag name
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-        '400':
-          description: Error originating from the client side
+      #  '400':
+      #    description: Error originating from the client side
       parameters:
         - $ref: '#/components/parameters/offsetParam'
         - $ref: '#/components/parameters/limitParam'
@@ -369,6 +376,8 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '400':
           description: Error originating from the client side
+        '404':
+          description: Tag not found
       parameters:
         - $ref: "#/components/parameters/tagId"
   /api/videos/{videoId}/tags/:

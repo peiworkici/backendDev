@@ -19,7 +19,7 @@ const getHistory = async (req, res) => {
         }
         res.json({history: result});
     } catch (error) {
-        res.status(500).json({ error: error, message: "Failed to get the history" });
+        res.status(500).json({ error: error, message: 'Failed to get the history' });
     }
 };
 

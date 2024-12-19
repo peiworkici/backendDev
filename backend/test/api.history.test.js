@@ -1,22 +1,20 @@
 import app from '../src/app.js';
-import request from "supertest";
-import { expect } from "chai";
-import { describe } from "mocha";
+import request from 'supertest';
+import { expect } from 'chai';
+import { describe, it, before } from 'mocha';
 
 let token = null;
-let invalidId = 'invalidId';
 before(async () => {
     let response = await request(app)
         .post('/login/')
         .send({
-            email: "abc@example.com",
-            password: "12345"
+            email: 'abc@example.com',
+            password: '12345'
         });
     token = response.body.token;
 });
 
 //get the histpry of the user authentify by the token
-
 describe('GET /api/users/history/', function () {
     it('should correctly return the history of the user', async () => {
         let response = await request(app)

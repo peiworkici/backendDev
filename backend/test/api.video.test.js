@@ -1,9 +1,9 @@
 import app from '../src/app.js';
 import request from 'supertest';
 import { expect } from 'chai';
+import { describe, it, before } from 'mocha';
 
 let token = null;
-let notUserToken = null;
 const invalidId = 'invalidId';
 const validVideoId = '673fc4c839997f9f01cfacb1',
   notFoundVideoId = '673fc4c839997f9f01cfacb2';
@@ -12,26 +12,16 @@ before(async () => {
   let response = await request(app)
     .post('/login/')
     .send({
-      email: "abc@example.com",
-      password: "12345"
+      email: 'abc@example.com',
+      password: '12345'
     });
   token = response.body.token;
 });
 
-before(async () => {
-  let response = await request(app)
-    .post('/login/')
-    .send({
-      email: "hello@exemple.com",
-      password: "12345"
-    });
-  notUserToken = response.body.token;
-});
-
-describe("GET /api/videos", function () {
-  it("Should return all videos of the database", async () => {
+describe('GET /api/videos', function () {
+  it('Should return all videos of the database', async () => {
     let response = await request(app)
-      .get(`/api/videos`)
+      .get('/api/videos')
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(200);
     expect(response.body.result).to.be.an('array');
@@ -41,13 +31,13 @@ describe("GET /api/videos", function () {
     });
   });
 
-  it("Get videos by sorting by popularity", async function () {
+  it('Get videos by sorting by popularity', async function () {
     let response = await request(app)
-      .get(`/api/videos`)
+      .get('/api/videos')
       .set('Authorization', 'Bearer ' + token)
-      .query({ "sort": "popular" })
-      .query({ "tagName": "maths" })
-      .query({ "search": "Esperance" });
+      .query({ 'sort': 'popular' })
+      .query({ 'tagName': 'maths' })
+      .query({ 'search': 'Esperance' });
 
     expect(response.body.result[0]).to.include({
       id: '6745683a13457244f960dfbd',
@@ -55,11 +45,11 @@ describe("GET /api/videos", function () {
     });
   });
 
-  it("Get videos by sorting by recentness", async function () {
+  it('Get videos by sorting by recentness', async function () {
     let response = await request(app)
-      .get(`/api/videos`)
+      .get('/api/videos')
       .set('Authorization', 'Bearer ' + token)
-      .query({ "sort": "recent" });
+      .query({ 'sort': 'recent' });
 
     expect(response.body.result[0]).to.include({
       id: '674568a713457244f960dfbe',
@@ -69,8 +59,8 @@ describe("GET /api/videos", function () {
   });
 });
 
-describe("GET /api/videos/:videoId/", function () {
-  it("Should retrieve a specific video", async () => {
+describe('GET /api/videos/:videoId/', function () {
+  it('Should retrieve a specific video', async () => {
     let response = await request(app)
       .get(`/api/videos/${validVideoId}`)
       .set('Authorization', 'Bearer ' + token);
@@ -86,15 +76,15 @@ describe("GET /api/videos/:videoId/", function () {
     });
   });
 
-  it("Should return 400 due to missing videoId", async () => {
+  it('Should return 400 due to missing videoId', async () => {
     let response = await request(app)
-      .get(`/api/videos/ /`)
+      .get('/api/videos/ /')
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(400);
-    expect(response.body.error).to.be.equal("Missing parameters: You must provide a videoId");
+    expect(response.body.error).to.be.equal('Missing parameters: You must provide a videoId');
   });
 
-  it("should return 500 because video id is invalid", async () => {
+  it('should return 500 because video id is invalid', async () => {
     let response = await request(app)
       .get(`/api/videos/${invalidId}`)
       .set('Authorization', 'Bearer ' + token);
@@ -112,27 +102,27 @@ describe("GET /api/videos/:videoId/", function () {
 });
 
 
-describe("GET /api/users/likes/videos/", function () {
-  it("Should retrieve all liked video by the user", async () => {
+describe('GET /api/users/likes/videos/', function () {
+  it('Should retrieve all liked video by the user', async () => {
     let response = await request(app)
-      .get(`/api/users/likes/videos/`)
+      .get('/api/users/likes/videos/')
       .set('Authorization', 'Bearer ' + token)
       .query({ 'isLike': true });
     expect(response.statusCode).to.be.equal(200);
-    expect(response.body.videos).to.be.an("array");
+    expect(response.body.videos).to.be.an('array');
   });
 
-  it("Should return an error due to missing parameter", async () => {
+  it('Should return an error due to missing parameter', async () => {
     let response = await request(app)
-      .get(`/api/users/likes/videos/`)
+      .get('/api/users/likes/videos/')
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(400);
-    expect(response.body.error).to.be.equal("Missing parameters: You must provide isLike in the query");
+    expect(response.body.error).to.be.equal('Missing parameters: You must provide isLike in the query');
   });
 });
 
-describe("GET /api/videos/:videoId/like/", function () {
-  it("Should return the number of like for a specific video", async () => {
+describe('GET /api/videos/:videoId/like/', function () {
+  it('Should return the number of like for a specific video', async () => {
     let response = await request(app)
       .get(`/api/videos/${validVideoId}/like/`)
       .set('Authorization', 'Bearer ' + token)
@@ -141,7 +131,7 @@ describe("GET /api/videos/:videoId/like/", function () {
     expect(response.body.numOfLike).to.be.equal(101);
   });
 
-  it("Should return the number of dislike for a specific video", async () => {
+  it('Should return the number of dislike for a specific video', async () => {
     let response = await request(app)
       .get(`/api/videos/${validVideoId}/like/`)
       .set('Authorization', 'Bearer ' + token)
@@ -150,16 +140,16 @@ describe("GET /api/videos/:videoId/like/", function () {
     expect(response.body.numOfDislike).to.be.equal(30);
   });
 
-  it("Should return 400 due to missing videoId", async () => {
+  it('Should return 400 due to missing videoId', async () => {
     let response = await request(app)
-      .get(`/api/videos/ /like/`)
+      .get('/api/videos/ /like/')
       .set('Authorization', 'Bearer ' + token)
       .query({ 'isLike': true });
     expect(response.statusCode).to.be.equal(400);
-    expect(response.body.error).to.be.equal("Missing parameters: You must provide a videoId");
+    expect(response.body.error).to.be.equal('Missing parameters: You must provide a videoId');
   });
 
-  it("should return 500 because video id is invalid", async () => {
+  it('should return 500 because video id is invalid', async () => {
     let response = await request(app)
       .get(`/api/videos/${invalidId}/like/`)
       .set('Authorization', 'Bearer ' + token)
@@ -169,18 +159,18 @@ describe("GET /api/videos/:videoId/like/", function () {
     expect(response.body.message).to.be.equal('Failed to get the number of like');
   });
 
-  it("Should not find a video", async () => {
+  it('Should not find a video', async () => {
     let response = await request(app)
       .get(`/api/videos/${notFoundVideoId}/like/`)
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(404);
-    expect(response.body.error).to.be.equal("Video not found");
+    expect(response.body.error).to.be.equal('Video not found');
   });
 });
 
 
-describe("GET /api/videos/:videoId/views/", function () {
-  it("Should return the number of view for a specific video", async () => {
+describe('GET /api/videos/:videoId/views/', function () {
+  it('Should return the number of view for a specific video', async () => {
     let response_getVideo = await request(app)
       .get(`/api/videos/${validVideoId}/`)
       .set('Authorization', 'Bearer ' + token);
@@ -193,18 +183,18 @@ describe("GET /api/videos/:videoId/views/", function () {
     expect(response.body.numOfView).to.be.equal(views + 1);
   });
 
-  it("Shoud not find a video", async () => {
+  it('Shoud not find a video', async () => {
     let response = await request(app)
       .get(`/api/videos/${notFoundVideoId}/views/`)
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(404);
-    expect(response.body.error).to.be.equal("Video not found");
+    expect(response.body.error).to.be.equal('Video not found');
   });
 });
 
-describe("POST /api/videos/:videoId/like/", function () {
-  let newId = "674567f113457244f960dfbc"; // intro proba
-  it("Should increase the number of like for a specific video", async () => {
+describe('POST /api/videos/:videoId/like/', function () {
+  let newId = '674567f113457244f960dfbc'; // intro proba
+  it('Should increase the number of like for a specific video', async () => {
     // Get video likes firstly
     let response = await request(app)
       .get(`/api/videos/${newId}/like/`)
@@ -233,7 +223,7 @@ describe("POST /api/videos/:videoId/like/", function () {
     expect(response.body.numOfLike).to.be.equal(likes + 2);
   });
 
-  it("Should increase the number of dislikes", async () => {
+  it('Should increase the number of dislikes', async () => {
     let response = await request(app)
       .get(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token)
@@ -261,21 +251,21 @@ describe("POST /api/videos/:videoId/like/", function () {
     expect(response.body.numOfDislike).to.be.equal(disLikes + 2);
   });
 
-  it("Should return 400 due to missing islike in the body", async () => {
+  it('Should return 400 due to missing islike in the body', async () => {
     let response = await request(app)
       .post(`/api/videos/${newId}/like/`)
       .set('Authorization', 'Bearer ' + token);
     expect(response.statusCode).to.be.equal(400);
-    expect(response.body.error).to.be.equal("Missing parameters: You must provide a videoId and isLike in the body");
+    expect(response.body.error).to.be.equal('Missing parameters: You must provide a videoId and isLike in the body');
   });
 
-  it("Shoud not find a video", async () => {
+  it('Shoud not find a video', async () => {
     let response = await request(app)
       .post(`/api/videos/${notFoundVideoId}/like/`)
       .set('Authorization', 'Bearer ' + token)
       .send({ 'isLike': true });
     expect(response.statusCode).to.be.equal(404);
-    expect(response.body.error).to.be.equal("Video not found");
+    expect(response.body.error).to.be.equal('Video not found');
   });
 });
 

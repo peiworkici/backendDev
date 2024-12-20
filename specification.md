@@ -2,7 +2,7 @@
 ## Project overview
 **Streaming platform for Educational Purpose**
 We want to design a REST/RESTful API for an educational purpose streaming platform. The user can register and sign in, access available videos, save them and comment.
-We chose this project firstly because we are interested about improving education. Additionally, we want to implement a system for adding small pinpoints(remiders, notes, etc.) to a specific moment in a vidéo, as we noticed that this feature is often missing. However, due to the time constraints, we may not be able to complete it during this project phase. We hope to continue working on it afterward.
+We chose this project firstly because we are interested about improving education. Additionally, we want to implement a system for adding small pinpoints(remiders, notes, etc.) to a specific moment in a video, as we noticed that this feature is often missing. However, due to the time constraints, we may not be able to complete it during this project phase. We hope to continue working on it afterward.
 
 ## Objective
 - Learn the processes of an API development flow, in particular for REST/RESTful APIs.
@@ -21,13 +21,14 @@ Our API is designed for basic management features such as retrieving videos, sav
 ## Functional requirement
 ### User:
 - User setting:
-  + Register: The user should be able to register, sign in using email.
-  + Profile manage: The user should be able to create and edit their profile like name,family name.
+  + Register: The user should be able to register, sign in using email and password.
+  + Profile manage: The user should be able to edit their profile like name,family name.
 
 - Interact with video:
-  + The user should be able to search for videos by name, keywords (tags), or popularity. The user can then check the video name and description and comments.
-  + The user should be able to can download videos.
-  + The user can write comments to video and like or dislike the video.
+  + The user should be able to search for videos by name, keywords (tags), popularity or recent publish. The user can then check the video identifier, name and description and comments associated.
+  + The user should be able to download videos.
+  + The user can write comments on a video
+  + The user should be able to like or dislike the video.
 
 - Personalize:
   + The user can view video watch (or seach) history.

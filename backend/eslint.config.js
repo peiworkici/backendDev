@@ -14,6 +14,7 @@ export default [
       'semi': ['error', 'always'],
       'quotes': ['error', 'single', { 'avoidEscape': true }],
       'no-unused-vars': ['warn', { 'args': 'none' }],
+      'no-var': 'error'
     }
   },
   pluginJs.configs.recommended,

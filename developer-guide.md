@@ -86,6 +86,7 @@ As of now, we have implemented 20 features, but a lot has to be done for improve
   + Add pinpoints at specific moment when watching a video.
   + Allow users to save the videos.
   + Allow the administrator to manage the system (Add videos, manage user and user activities).
+  + For the retrive part of comment, video and tag, we didn't do: `offset` and `limit` for filtering.
 
 ## Setup and execution
 Follow these steps for running our project locally, since it has been deploy:
